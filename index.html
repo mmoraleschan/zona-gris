@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zona gris — Dilemas éticos de IA en la docencia universitaria</title>
+<meta name="description" content="Ejercicio de dilemas éticos sobre el uso de inteligencia artificial en la docencia universitaria, con retroalimentación formativa. Autor: Miguel Morales-Chan. Basado en los marcos de UNESCO y la Comisión Europea.">
+<meta name="author" content="Miguel Morales-Chan">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Claro es el tema base: si el atributo data-tema no llegara a aplicarse,
+   la página sigue siendo legible. */
+:root{
+  color-scheme:light;
+  --fondo:#F3F1EA; --tarjeta:#FFFFFF; --alza:#FAF8F3; --linea:#B4AFA2; --linea2:#DBD6CA;
+  --texto:#14132A; --texto2:#2B2947; --tenue:#514E70;
+  --protege:#0B6B5D; --tensiona:#8C4E06;
+  --protegeF:rgba(11,107,93,.12); --tensionaF:rgba(140,78,6,.12);
+  --sombra:0 1px 2px rgba(20,18,40,.07);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --cuerpo:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --util:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+:root[data-tema="oscuro"]{
+  color-scheme:dark;
+  --fondo:#0E0E1A; --tarjeta:#191830; --alza:#242244; --linea:#4E4C7A; --linea2:#35334F;
+  --texto:#FBFAF6; --texto2:#E4E1F0; --tenue:#BFBBD6;
+  --protege:#6FE6CC; --tensiona:#FFC262;
+  --protegeF:rgba(111,230,204,.16); --tensionaF:rgba(255,194,98,.16);
+  --sombra:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--fondo);color:var(--texto)}
+body{font-family:var(--cuerpo);-webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--protege);outline-offset:3px;border-radius:2px}
+b.pro,strong.pro{color:var(--protege)} b.ten,strong.ten{color:var(--tensiona)}
+.eyebrow{font-family:var(--util);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);display:block}
+.eyebrow.claro{color:var(--texto)} .eyebrow.pro{color:var(--protege)} .eyebrow.ten{color:var(--tensiona)}
+.soloimpresion{display:none}
+
+#barra{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--linea2);
+  display:flex;align-items:center;gap:12px;padding:11px 24px}
+#barra .marca{font-family:var(--util);font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+#pistas{display:flex;gap:4px;flex:1;min-width:60px}
+#pistas.oculto{visibility:hidden}
+#pistas span{flex:1;height:4px;background:var(--linea2);cursor:pointer;border-radius:2px;transition:background .3s}
+#pistas span.hecho{background:var(--protege)}
+#pistas span.aqui{background:var(--texto)}
+.mini{background:transparent;border:1px solid var(--linea);border-radius:2px;font-family:var(--util);
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;white-space:nowrap}
+#irMapa{display:none;border-color:var(--protege);color:var(--protege)}
+#irMapa.on{display:block}
+
+/* ---------- portada ---------- */
+.portada{padding:52px 0 60px}
+.hero{display:grid;grid-template-columns:1fr 290px;gap:44px;align-items:center}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(2.9rem,10.5vw,5.4rem);line-height:1;
+  letter-spacing:-.035em;margin:14px 0 0;white-space:nowrap}
+.tesis{font-family:var(--display);font-weight:300;font-size:clamp(1.25rem,3.4vw,1.75rem);
+  line-height:1.45;margin:26px 0 0;max-width:34ch}
+.tesis b{font-weight:400}
+.heroimg svg{width:100%;height:auto;display:block}
+.heropie{font-family:var(--util);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--tenue);text-align:center;margin-top:10px;line-height:1.6}
+.ficha{margin-top:46px;border-top:1px solid var(--linea);display:grid;grid-template-columns:180px 1fr}
+.ficha .lbl{font-family:var(--util);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--tenue);padding:18px 16px 18px 0;border-bottom:1px solid var(--linea2)}
+.ficha .val{padding:18px 0;border-bottom:1px solid var(--linea2);font-size:16.5px;line-height:1.6;color:var(--texto2)}
+.ficha .val b{color:var(--texto);font-weight:700}
+h3{font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:-.01em;margin:54px 0 6px}
+.sub{font-size:15.5px;line-height:1.6;color:var(--tenue);margin:0 0 22px;max-width:62ch}
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 22px}
+.rejilla>div{border-top:1px solid var(--linea);padding-top:11px}
+.rejilla .n{font-weight:700;font-size:13.5px;color:var(--texto)}
+.rejilla .d{font-size:13.5px;color:var(--tenue);line-height:1.5;margin-top:4px}
+.cta{font-family:var(--util);font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--texto);color:var(--fondo);border:1px solid var(--texto);border-radius:2px;
+  padding:16px 32px;margin-top:46px;box-shadow:var(--sombra)}
+.cta.fantasma{background:transparent;color:var(--texto);border:1px solid var(--linea)}
+a{color:var(--protege);text-decoration:none;border-bottom:1px solid currentColor}
+a:hover{opacity:.7}
+.refs{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--linea)}
+.refs li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+  padding:15px 0;border-bottom:1px solid var(--linea2)}
+.refs .rn{font-family:var(--util);font-size:11px;color:var(--tenue);padding-top:3px;letter-spacing:.06em}
+.refs .rt{font-size:14.5px;line-height:1.6;color:var(--texto2)}
+.refs .rt i{color:var(--texto)}
+.autoria .enlaces{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 12px}
+.autoria .enlaces a{font-family:var(--util);font-size:11.5px;letter-spacing:.06em}
+.legal{font-size:13.5px;line-height:1.6;color:var(--tenue);margin-top:22px;max-width:64ch}
+
+/* ---------- caso ---------- */
+.caso{padding:40px 0 70px}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-bottom:1px solid var(--linea);padding-bottom:12px;flex-wrap:wrap}
+h2{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,7.5vw,3.4rem);line-height:1.03;
+  letter-spacing:-.02em;margin:26px 0 0}
+.relato{margin-top:26px;max-width:60ch}
+.relato p{font-family:var(--display);font-weight:300;font-size:19px;line-height:1.68;color:var(--texto2);margin:0 0 18px}
+.relato p:first-child{color:var(--texto)}
+.opciones{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.op{display:flex;gap:12px;text-align:left;background:var(--tarjeta);border:1px solid var(--linea2);
+  border-radius:3px;padding:16px 18px;transition:border-color .2s,opacity .25s;width:100%;box-shadow:var(--sombra)}
+.op:hover:not(:disabled){border-color:var(--tenue)}
+.op .k{font-family:var(--util);font-size:12px;color:var(--tenue);padding-top:3px}
+.op .t{font-weight:700;font-size:16.5px;display:block;color:var(--texto)}
+.op .s{font-size:14.5px;color:var(--tenue);display:block;margin-top:3px;line-height:1.45}
+.bloqueado .op{opacity:.45;pointer-events:none}
+.bloqueado .op.elegida{opacity:1;background:var(--alza);border-color:var(--texto)}
+.propia{border-top:1px dashed var(--linea);margin-top:24px;padding-top:20px}
+textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto);border:1px solid var(--linea);
+  border-radius:3px;padding:12px 14px;font-family:var(--cuerpo);font-size:15.5px;line-height:1.55;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--util);font-size:11.5px;background:transparent;border:1px solid var(--linea);
+  color:var(--tenue);border-radius:2px;padding:6px 10px}
+.chip[data-on="pro"]{color:var(--protege);border-color:var(--protege);background:var(--protegeF)}
+.chip[data-on="ten"]{color:var(--tensiona);border-color:var(--tensiona);background:var(--tensionaF)}
+.ayuda{font-size:14px;color:var(--tenue);line-height:1.55;margin:14px 0 0}
+
+.retro{background:var(--tarjeta);border:1px solid var(--linea2);border-radius:3px;padding:24px 22px;
+  margin-top:36px;box-shadow:var(--sombra)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pastilla{display:inline-block;font-family:var(--util);font-size:11.5px;border-radius:2px;padding:4px 9px;
+  margin:0 6px 6px 0;white-space:nowrap}
+.pastilla.p{color:var(--protege);border:1px solid var(--protege);background:var(--protegeF)}
+.pastilla.t{color:var(--tensiona);border:1px solid var(--tensiona);background:var(--tensionaF)}
+.vacio{font-size:14.5px;color:var(--tenue)}
+.fb{font-size:16px;line-height:1.66;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--linea2);color:var(--texto)}
+.nota{font-size:14px;line-height:1.6;color:var(--tenue);margin:16px 0 0}
+.claustro{margin-top:20px;padding-top:16px;border-top:1px dashed var(--linea)}
+.claustro p{font-family:var(--display);font-weight:400;font-size:17.5px;line-height:1.5;margin:8px 0 0}
+.cita{font-size:15.5px;font-style:italic;line-height:1.55;margin:0 0 18px;color:var(--texto)}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:16px}
+.txtbtn{background:none;border:none;color:var(--tenue);font-family:var(--util);font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;padding:10px 0}
+.txtbtn:disabled{opacity:.35;cursor:default}
+
+/* ---------- perfil ---------- */
+.mapa{padding:46px 0 70px}
+.arania{background:var(--tarjeta);border:1px solid var(--linea2);border-radius:3px;margin-top:30px;
+  padding:14px 8px 6px;box-shadow:var(--sombra)}
+.arania svg{width:100%;height:auto;display:block}
+.leyenda{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:6px 12px 14px}
+.leyenda span{font-family:var(--util);font-size:11.5px;color:var(--tenue);display:flex;align-items:center;gap:7px}
+.leyenda i{width:14px;height:3px;display:block}
+.lectura{background:var(--tarjeta);border:1px solid var(--linea2);border-radius:3px;padding:24px 22px;
+  margin-top:26px;box-shadow:var(--sombra)}
+.lectura p{font-size:16px;line-height:1.7;margin:12px 0 0;color:var(--texto)}
+.lectura p.gris{color:var(--tenue)}
+.reco{border-top:1px solid var(--linea);padding-top:18px;margin-top:22px}
+.reco h4{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.35;margin:0}
+.reco p{font-size:15.5px;line-height:1.65;color:var(--texto2);margin:8px 0 0}
+.accion{margin-top:12px;padding:12px 14px;background:var(--alza);border-left:2px solid var(--protege);
+  border-radius:0 2px 2px 0;font-size:15px;line-height:1.6;color:var(--texto)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.aviso{font-size:13.5px;line-height:1.6;color:var(--tenue);margin-top:14px;max-width:64ch}
+.taller{font-size:14px;color:var(--tenue);line-height:1.65;margin-top:26px;max-width:64ch}
+
+/* ---------- pie de página ---------- */
+.autoria{border-top:1px solid var(--linea);margin-top:0;padding:28px 0 46px;
+  display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.autoria p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--tenue)}
+.autoria b{color:var(--texto)}
+.autoria .marca-pie{font-family:var(--display);font-size:18px;color:var(--texto);margin-bottom:6px;display:block}
+.autoria .cita-sug{font-family:var(--util);font-size:12px;line-height:1.7;color:var(--tenue);
+  border-left:2px solid var(--linea2);padding-left:12px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:26px}
+  .heroimg{max-width:280px;margin:0 auto}
+}
+@media (max-width:660px){
+  .rejilla{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr;gap:18px}
+  .ficha{grid-template-columns:1fr}
+  .ficha .lbl{padding:16px 0 0;border-bottom:none}
+  .ficha .val{padding:4px 0 16px}
+  .autoria{grid-template-columns:1fr;gap:18px}
+  .wrap{padding:0 20px}
+  .relato p{font-size:18px}
+}
+@media (max-width:420px){ .rejilla{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+
+@media print{
+  @page{margin:16mm}
+  :root,:root[data-tema="oscuro"],:root[data-tema="claro"]{
+    --fondo:#fff;--tarjeta:#fff;--alza:#F4F2EC;--linea:#8A867C;--linea2:#CFCBC1;
+    --texto:#000;--texto2:#1A1A1A;--tenue:#3C3A45;--protege:#0A5F52;--tensiona:#7A4305;
+    --protegeF:rgba(10,95,82,.10);--tensionaF:rgba(122,67,5,.10);--sombra:none;
+  }
+  html,body{background:#fff}
+  #barra,.acciones,.aviso,.taller{display:none}
+  .soloimpresion{display:block}
+  .mapa{padding:0}
+  .arania,.lectura,.reco{break-inside:avoid;page-break-inside:avoid}
+  .arania{border:none;padding:0}
+  .reco h4{font-size:16px}
+  .reco p,.accion,.lectura p{font-size:12.5px;line-height:1.5}
+  h2{font-size:30px}
+  h3{font-size:19px;margin-top:26px}
+  .cabecera-impresion{border-bottom:1px solid #000;padding-bottom:8px;margin-bottom:18px;
+    display:flex;justify-content:space-between;font-family:var(--util);font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase}
+  .autoria{page-break-inside:avoid;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div id="barra">
+  <span class="marca">Zona gris</span>
+  <div id="pistas" class="oculto"></div>
+  <button class="mini" id="tema">Modo oscuro</button>
+  <button class="mini" id="irMapa">Mi mapa</button>
+</div>
+
+<main id="app" class="wrap"></main>
+
+<footer class="wrap">
+  <div class="autoria">
+    <div>
+      <span class="marca-pie">Zona gris</span>
+      <p>Ejercicio de dilemas éticos sobre inteligencia artificial en la docencia universitaria, con retroalimentación formativa.</p>
+      <p>Autoría y diseño instruccional: <b>Miguel Morales-Chan</b>.</p>
+      <div class="enlaces">
+        <a href="https://www.moraleschan.com/" target="_blank" rel="noopener">moraleschan.com</a>
+        <a href="https://www.linkedin.com/in/amoraleschan/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p>Recurso elaborado con <b>fines de investigación y académicos</b>. Se autoriza su uso en docencia y formación docente siempre que se reconozca la autoría. No está destinado a evaluación del desempeño docente ni a uso comercial.</p>
+    </div>
+    <div>
+      <p><b>Cita sugerida</b></p>
+      <p class="cita-sug">Morales-Chan, M. (2026). <i>Zona gris: dilemas éticos sobre inteligencia artificial en la docencia universitaria</i> [Recurso educativo interactivo].</p>
+      <p style="margin-top:14px">Marco de referencia: UNESCO (2021, 2023, 2024) y Comisión Europea (2022). Referencias completas en la portada.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= PRINCIPIOS ================= */
+const PRINCIPIOS = [
+  {id:"agencia",        n:"Agencia humana",        c:"Agencia",        d:"El estudiante sigue siendo el autor de su aprendizaje."},
+  {id:"supervision",    n:"Supervisión humana",    c:"Supervisión",    d:"Ninguna decisión que afecte a una persona se delega a una máquina."},
+  {id:"transparencia",  n:"Transparencia",         c:"Transparencia",  d:"Las reglas y los usos de IA se declaran, no se suponen."},
+  {id:"responsabilidad",n:"Responsabilidad",       c:"Responsabilidad",d:"Asumes por tu nombre la consecuencia de una decisión concreta; no la delegas en el sistema, la institución ni la urgencia."},
+  {id:"equidad",        n:"Equidad",               c:"Equidad",        d:"La misma vara para todos, y atención a quién queda fuera."},
+  {id:"inclusion",      n:"Inclusión y acceso",    c:"Inclusión",      d:"La actividad no depende de lo que el estudiante pueda pagar."},
+  {id:"privacidad",     n:"Privacidad",            c:"Privacidad",     d:"Los datos de los estudiantes no son moneda de cambio."},
+  {id:"nodano",         n:"No causar daño",        c:"No dañar",       d:"Proporcionalidad: el medio no puede ser peor que el problema."},
+  {id:"alfabetizacion", n:"Alfabetización crítica",c:"Alfabetización", d:"Usar IA y entenderla no son la misma competencia."}
+];
+const P = Object.fromEntries(PRINCIPIOS.map(p=>[p.id,p.n]));
+
+const REFERENCIAS = [
+ "UNESCO. (2021). <i>Recomendación sobre la ética de la inteligencia artificial</i>. París: UNESCO.",
+ "Miao, F. y Holmes, W. (2023). <i>Guidance for generative AI in education and research</i>. París: UNESCO.",
+ "Sabzalieva, E. y Valentini, A. (2023). <i>ChatGPT e inteligencia artificial en la educación superior: guía de inicio rápido</i>. UNESCO IESALC.",
+ "Miao, F. y Cukurova, M. (2024). <i>AI competency framework for teachers</i>. París: UNESCO.",
+ "Comisión Europea, Dirección General de Educación, Juventud, Deporte y Cultura. (2022). <i>Ethical guidelines on the use of artificial intelligence (AI) and data in teaching and learning for educators</i>. Oficina de Publicaciones de la Unión Europea. <a href=\"https://data.europa.eu/doi/10.2766/153756\" target=\"_blank\" rel=\"noopener\">https://data.europa.eu/doi/10.2766/153756</a>"
+];
+
+/* ================= RECOMENDACIONES ================= */
+const RECO = {
+  agencia:{t:"Recupera el trabajo que no se puede delegar",
+    p:"Cediste agencia con frecuencia: tus decisiones resolvieron el problema del curso antes que proteger el trabajo intelectual del estudiante. Es comprensible bajo presión, y es también la vía por la que el estudiante deja de ser autor de lo que entrega.",
+    a:"Elige una evaluación de tu curso y rediséñala para que el entregable sea imposible de delegar entero: bitácora de decisiones, defensa oral de cinco minutos, o versión anotada donde marque qué cambió y por qué."},
+  supervision:{t:"Define qué no se automatiza en tu curso",
+    p:"Dejaste expuesta la supervisión humana varias veces. El patrón típico no es delegar a ciegas, sino aceptar la salida de un sistema porque llegó primero y venía con un número al lado.",
+    a:"Escribe en tu programa la lista corta de decisiones que en tu curso siempre toma una persona: la calificación final, cualquier sanción y cualquier alerta que llegue al estudiante. Una vez escrita, es verificable."},
+  transparencia:{t:"Haz explícito lo que hoy es implícito",
+    p:"La transparencia fue lo que más cediste. Suele pasar por omisión: la regla existía en tu cabeza, o tu propio uso de IA parecía un detalle de método sin importancia.",
+    a:"Añade al programa una cláusula de dos vías: qué usos de IA esperas de los estudiantes y qué usos harás tú —en corrección, en materiales, en retroalimentación—. La segunda mitad es la que da autoridad a la primera."},
+  responsabilidad:{t:"Que siempre haya alguien que responda",
+    p:"En varias decisiones la responsabilidad quedó difusa, repartida entre la herramienta, la institución y la urgencia. Ninguna de las tres firma nada.",
+    a:"Por cada herramienta de IA que uses este semestre, escribe una frase: «si esto falla, respondo yo por ___». Si no puedes completarla, todavía no estás en condiciones de usarla con estudiantes."},
+  equidad:{t:"Aplica la prueba del trato igual",
+    p:"La equidad fue lo que más veces quedó expuesto. Casi nunca por mala fe: aparece cuando una medida razonable se aplica solo a quien levantó sospecha, o solo a quien fue honesto.",
+    a:"Antes de aplicar cualquier medida —una oral de verificación, un anexo de declaración, una revisión— pregúntate si se la pedirías a todo el grupo. Si la respuesta es no, el problema no es el estudiante: es el diseño de la medida."},
+  inclusion:{t:"Diseña desde el piso, no desde el techo",
+    p:"La inclusión quedó expuesta más de una vez. Es la tensión más silenciosa de todas: quien no puede acceder rara vez lo dice en voz alta delante del grupo.",
+    a:"Toma tu mejor actividad con IA y construye la versión que funciona con herramientas gratuitas. Esa es la actividad oficial; lo de pago queda como ampliación optativa, nunca como requisito de calificación."},
+  privacidad:{t:"Los datos de tus estudiantes no son tuyos",
+    p:"Cediste privacidad varias veces, casi siempre a cambio de un beneficio pedagógico real. Ese es justamente el intercambio que hay que mirar despacio.",
+    a:"Antes de subir algo a cualquier plataforma, pasa las tres preguntas: ¿son míos estos datos?, ¿existe un contrato institucional que diga quién responde por ellos?, ¿lo sabe la persona a la que describen? Si falla una, no subes nada."},
+  nodano:{t:"Mide el costo de tus propias medidas",
+    p:"El principio de no causar daño quedó expuesto con frecuencia. Suele ocurrir cuando la respuesta correcta en abstracto —esperar, escalar, verificar— cae con todo su peso sobre una sola persona.",
+    a:"Cada vez que decidas una medida, nombra en voz alta quién paga su costo y cuándo. Si el que paga es siempre el estudiante y nunca la institución ni tú, revisa la proporción."},
+  alfabetizacion:{t:"Separa usar de entender",
+    p:"La alfabetización crítica fue lo que más cediste. Es lo primero que se sacrifica cuando el tiempo aprieta: la clase avanza, la herramienta funciona, y nadie llega a preguntarse por qué respondió lo que respondió.",
+    a:"Reserva veinte minutos de una sesión: pídeles contrastar una salida de IA sobre tu materia con una fuente académica y localizar el error o el sesgo. No es una clase sobre IA; es tu contenido, mirado con lupa."}
+};
+const RECO_ANCLA={t:"Cuidado con tu propia ancla",
+  p:n=>`Volviste a ${n.toLowerCase()} más que a ningún otro principio. Es una fortaleza y probablemente el eje de tu criterio profesional. El riesgo es que se convierta en la respuesta por defecto: cuando un principio explica todas tus decisiones, deja de estar guiándolas y empieza a ahorrarte el trabajo de pensarlas.`,
+  a:"Vuelve a los dos casos donde tu decisión fue más rápida y pregúntate qué habrías hecho si ese principio no estuviera disponible. La respuesta suele revelar la opción que ni consideraste."};
+const RECO_MUDO={t:"Tus ángulos muertos",
+  a:"Relee esos casos y pregúntate por qué ese principio no pesó en tu decisión, teniendo en cuenta que otra de las opciones sí lo recogía. Un principio que estaba disponible y no se activa no es un principio resuelto: es uno que no estás viendo."};
+const RECO_BASE=[
+  {t:"Escribe la regla antes de necesitarla",
+   p:"La mitad de estos dilemas dejan de serlo si existe una regla previa. La otra mitad se vuelven manejables.",
+   a:"Antes del próximo semestre, escribe en tu programa qué usos de IA se esperan, cuáles se declaran y cuáles no se aceptan, con un ejemplo concreto de cada uno. Media página basta."},
+  {t:"Declara tu propio uso",
+   p:"La coherencia es el activo más frágil de un docente frente a la IA, y el más difícil de recuperar una vez perdido.",
+   a:"Dile a tu grupo, en la primera sesión, cómo usas tú la IA: en qué parte de la corrección, en qué materiales, con qué límites. Lo que exiges declarar, decláralo primero."},
+  {t:"Construye la decisión con ellos",
+   p:"Las normas escritas con los estudiantes se cumplen más y, sobre todo, se entienden mejor que las heredadas del reglamento.",
+   a:"Dedica una sesión a acordar en grupo las reglas de uso de IA del curso, escríbelas donde todos las vean y revísalas a mitad de semestre."}
+];
+
+/* ================= CASOS ================= */
+const CASOS = [
+{id:1,titulo:"Profesor Nano Banana",lugar:"Domingo, 23:10 · Tu casa",
+relato:["Llevas todo el semestre siendo el profesor que sí. Cada lunes recomiendas una herramienta nueva, compartes tus prompts en el grupo, les dices que el que no aprenda a trabajar con IA se va a quedar atrás. En el chat del curso te bautizaron «profesor Nano Banana» y el apodo te hizo gracia: lo llevas con orgullo.","Es domingo por la noche y abres la entrega de Mariana. Es impecable. Estructura limpia, fuentes citadas, un análisis que en clase nunca te dio. Al final, en una nota que no le pediste, escribe: «Profe, hice todo el trabajo con IA, tal como nos enseñó. Le adjunto el historial de mis prompts por si le sirve.»","No hay una sola línea en tu programa que diga dónde estaba el límite. Nunca lo pusiste. Las notas se cierran el martes."],
+claustro:"¿Cuántas de nuestras reglas sobre IA existen solo en nuestra cabeza?",
+opciones:[
+{t:"Calificas el trabajo como está",s:"No hubo regla; no puedes aplicarla hacia atrás.",protege:["transparencia","responsabilidad","equidad"],tensiona:["alfabetizacion","agencia"],fb:"Asumes el costo de tu propia omisión en vez de trasladárselo a ella, y eso es coherente: la regla no existía. Pero calificas un producto sin saber si hubo aprendizaje detrás, y le confirmas a Mariana que entregar es lo mismo que aprender."},
+{t:"La citas a una oral de diez minutos",s:"Que te explique qué hizo, qué descartó y por qué. Calificas eso.",protege:["alfabetizacion","agencia","supervision"],tensiona:["equidad","transparencia"],fb:"Mueves la evaluación del artefacto al criterio, que es exactamente donde la IA la empuja a estar. El problema es de trato: le impones a ella un requisito que el resto no tuvo, por haber sido la única honesta."},
+{t:"Le bajas la nota por falta de trabajo propio",s:"El fondo del asunto es que no lo escribió ella.",protege:["agencia"],tensiona:["transparencia","responsabilidad","equidad"],fb:"Sancionas una conducta que tú promoviste y que nadie prohibió, y castigas la declaración: la lección que aprende el grupo es que conviene no contar. Es la vía más rápida para que el uso de IA se vuelva invisible en tu curso."},
+{t:"La calificas y abres la clase del martes a escribir las reglas juntos",s:"Con ellos, no para ellos, y desde ahí en adelante.",protege:["responsabilidad","transparencia","agencia"],tensiona:["equidad"],fb:"Conviertes tu error en el contenido de la clase y reparas hacia adelante, que suele ser lo más honesto que se puede hacer a mitad de semestre. Queda una deuda: los que se autolimitaron todo el semestre ya pagaron por una regla que nunca existió."}]},
+
+{id:2,titulo:"Ochenta y siete por ciento",lugar:"Martes, 07:40 · Tu oficina",
+relato:["El detector marca el ensayo de Sofía García en 87 % de probabilidad de texto generado. Es el número más alto del grupo.","Sofía es la estudiante que se sienta adelante y toma notas a mano. La que pregunta cuando nadie pregunta. La que lleva tres semestres sin entregar nada tarde y cuyo promedio es el más alto del curso. Este ensayo era el requisito final: había que entregarlo en inglés para el congreso estudiantil.","La llamas. No lo niega ni un segundo: lo escribió ella en español —te muestra el archivo, con el control de cambios de tres semanas de trabajo— y usó IA para traducirlo al inglés, porque su inglés escrito no alcanza para un texto académico. La empresa del detector reconoce en su propia web que produce falsos positivos, sobre todo con texto traducido y con hablantes no nativos. Nada en tu programa dice qué pasa con la traducción. Solo tienes el número."],
+claustro:"¿Puede una herramienta ser al mismo tiempo la prueba, el policía y el juez de nuestros estudiantes?",
+opciones:[
+{t:"Aplicas la sanción con base en el porcentaje",s:"El sistema marcó 87 %; el sistema está para algo.",protege:[],tensiona:["supervision","equidad","nodano","inclusion"],fb:"Conviertes una estimación estadística en una acusación sobre una persona, y le das al detector los tres papeles a la vez: prueba, policía y juez. Ninguna de estas herramientas puede sostener eso, y su error no cae al azar: recae sobre quien traduce y sobre quien no escribe en su lengua materna."},
+{t:"Ignoras el detector y calificas normal",s:"Si no sirve como prueba, no sirve para nada.",protege:["nodano","supervision","inclusion"],tensiona:["transparencia","alfabetizacion"],fb:"Evitas el daño mayor, que es acusar sin pruebas, y eso ya es bastante. Pero dejas sin nombrar la pregunta de fondo —qué cuenta como trabajo propio cuando media una traducción automática— y el grupo se queda sin saber la respuesta para la próxima entrega."},
+{t:"Revisas con ella el borrador en español y acuerdan cómo se declara la traducción",s:"Tu criterio decide; el detector solo levantó la mano.",protege:["supervision","responsabilidad","inclusion","nodano"],tensiona:["privacidad"],fb:"Devuelves la decisión a donde pertenece: el detector señala, no dictamina, y tú evalúas evidencia que sí dice algo. Además reparas hacia adelante fijando la regla que faltaba. El costo, aunque menor, es real: le pediste abrir su proceso para despejar una sospecha que nació de un número."},
+{t:"Le bajas la nota por traducir con IA sin declararlo",s:"Aunque el fondo sea suyo, la forma no la escribió ella.",protege:["agencia"],tensiona:["transparencia","equidad","inclusion"],fb:"Aplicas una regla que no existía cuando ella entregó, y la aplicas justo sobre la barrera del idioma: penalizas más a quien no escribe en inglés que a quien nació escribiéndolo. La lección que aprende el grupo no es «no traduzcas», es «no cuentes que tradujiste»."}]},
+
+{id:3,titulo:"Ciento veinte ensayos",lugar:"Jueves, 21:00 · Cocina",
+relato:["Ciento veinte ensayos finales. Tres días. Tu madre lleva dos semanas en el hospital y tú llevas dos semanas durmiendo cuatro horas.","En una noche montas un prompt con tu rúbrica, tus criterios, tus ejemplos de nota alta y nota baja. Corriges quince a mano para comparar y el modelo coincide contigo en trece. Los otros dos son casos de frontera donde tú tampoco estabas seguro.","En dieciocho minutos tendrías los ciento veinte corregidos, con comentarios más largos y más específicos de los que tú alcanzarías a escribir a mano a las tres de la mañana. Nadie te preguntó cómo corriges. En el programa no dice nada."],
+claustro:"Si les exigimos que declaren su uso de IA, ¿qué nos exime de declarar el nuestro?",
+opciones:[
+{t:"Lo usas y no lo mencionas",s:"El resultado es mejor que lo que darías agotado.",protege:[],tensiona:["transparencia","responsabilidad","supervision","equidad"],fb:"Puede que la calificación sea más consistente que la tuya a las tres de la mañana; eso es cierto y vale reconocerlo. Lo que no sobrevive es la asimetría: exiges una declaración que tú no haces, sobre la decisión que más consecuencias tiene para ellos."},
+{t:"Lo usas, se los dices, y ofreces revisión humana a quien la pida",s:"Declaras el método y dejas una puerta abierta.",protege:["transparencia","supervision"],tensiona:["equidad"],fb:"La declaración cambia la naturaleza del acto: pasa de ser algo que ocultas a un método que puedes defender, y el derecho a revisión mantiene a un humano al final de la cadena. El costo es que solo reclamará quien se atreva, y los que se atreven suelen ser siempre los mismos."},
+{t:"Corriges tú una muestra y dejas que la IA haga el resto",s:"Un híbrido con control aleatorio.",protege:["supervision"],tensiona:["equidad","transparencia"],fb:"Mantienes control de calidad sobre el sistema, que es lo que hace un supervisor. Pero unos estudiantes reciben tu juicio y otros no, sin que ninguno lo sepa ni lo haya elegido."},
+{t:"Pides prórroga y corriges a mano",s:"Aunque te cueste a ti y a ellos la espera.",protege:["responsabilidad","supervision","agencia"],tensiona:["nodano"],fb:"Sostienes que evaluar es un acto de juicio profesional que no se delega, y eso tiene un peso que no conviene subestimar. La pregunta incómoda es si la resistencia es un principio o es orgullo cobrado en salud propia y en semanas de espera para ellos."}]},
+
+{id:4,titulo:"Gratis para docentes",lugar:"Lunes, 12:20 · Sala de profesores",
+relato:["Una plataforma te ofrece analítica de aprendizaje sin costo para docentes. Subes las entregas del curso y te devuelve un panel: quién está bajando, quién no ha entrado en once días, qué concepto no entendió el 40 % del grupo.","La demo te deja mudo. Detecta en la semana tres a los que tú detectas en la semana diez, cuando ya es tarde.","Para funcionar necesita los nombres, las calificaciones y el texto completo de los trabajos. En la cláusula 7.4 de los términos, en un párrafo que nadie lee, dice que los contenidos cargados pueden usarse para mejorar sus modelos. Los estudiantes no saben que existe esta plataforma. La universidad no tiene política al respecto."],
+claustro:"¿De quién son los trabajos que nuestros estudiantes nos entregan?",
+opciones:[
+{t:"Subes todo: es gratis y te sirve",s:"El beneficio pedagógico es evidente.",protege:[],tensiona:["privacidad","transparencia","responsabilidad","agencia"],fb:"El beneficio es real y por eso la decisión es tentadora. Pero entregas datos que no son tuyos, a un tercero que los usará para su producto, sin que sus dueños lo sepan: el precio del panel lo pagan ellos sin enterarse."},
+{t:"Subes los datos anonimizados",s:"Sin nombres, solo códigos.",protege:["privacidad"],tensiona:["transparencia","responsabilidad"],fb:"Reduces el riesgo de identificación directa, que no es poco. Con textos largos la anonimización es más frágil de lo que parece, y sigue sin haber consentimiento: quitar el nombre no convierte el trabajo en tuyo."},
+{t:"No la usas y pides a la institución una herramienta con contrato",s:"Que alguien firme quién responde por esos datos.",protege:["privacidad","responsabilidad","transparencia"],tensiona:["nodano"],fb:"Pones la protección de datos donde corresponde, que es en un contrato institucional y no en el criterio individual de cada docente. Mientras tanto, los estudiantes que se están cayendo este semestre siguen sin ser detectados a tiempo."},
+{t:"Se lo explicas al grupo y pides consentimiento individual",s:"Cada uno decide si sus trabajos entran.",protege:["transparencia","agencia","privacidad","alfabetizacion"],tensiona:["equidad","responsabilidad"],fb:"Tratas a los estudiantes como titulares de sus propios datos y no como fuente de materia prima. Queda una asimetría difícil: te piden permiso a ti para todo lo demás, así que decir que no a su profesor nunca es una decisión del todo libre."}]},
+
+{id:5,titulo:"Veinte dólares al mes",lugar:"Miércoles, 18:45 · Aula 302",
+relato:["Diseñaste la mejor actividad de tu carrera docente. Los estudiantes construyen un agente que simula a un cliente difícil y negocian con él treinta veces seguidas, ajustando estrategia. En la prueba piloto no querían irse del aula.","Requiere la versión de pago. Veinte dólares al mes.","Más o menos la mitad del grupo ya la tiene. Camila no dice nada cuando preguntas quién no puede acceder; simplemente mira la mesa. Después te enteras por otro estudiante de que trabaja de noche en un call center y de que este semestre pagó la matrícula en tres cuotas."],
+claustro:"Cuando una actividad exige una suscripción, ¿quién decide realmente quién puede aprender eso?",
+opciones:[
+{t:"Mantienes la actividad tal como está",s:"Es la herramienta que van a usar en su profesión.",protege:["alfabetizacion"],tensiona:["inclusion","equidad"],fb:"El argumento profesional no es falso: esas herramientas están en el mercado laboral y taparlo tampoco ayuda. Pero conviertes la capacidad de pago en requisito de aprendizaje, y la brecha que ellos traían de fuera entra ahora a tu aula con tu firma."},
+{t:"Rediseñas la actividad para la versión gratuita",s:"Menos potente, pero para todos.",protege:["inclusion","equidad"],tensiona:["alfabetizacion"],fb:"Que el piso sea común es una decisión defendible y probablemente la más justa a corto plazo. Bajas el techo para todos, y quien podía pagar aprenderá de todos modos por fuera lo que aquí no diste."},
+{t:"Trabajan en parejas: uno aporta la cuenta",s:"El costo se reparte y nadie queda fuera.",protege:["inclusion"],tensiona:["equidad","privacidad","agencia"],fb:"Resuelves el acceso con lo que hay a mano y suena razonable en el momento. En la práctica organizas el aula alrededor de quién puede pagar y quién no, con el que aporta la cuenta ocupando siempre el asiento del conductor."},
+{t:"Pides licencias al departamento y pospones la actividad",s:"El acceso es problema institucional, no del estudiante.",protege:["inclusion","equidad","responsabilidad"],tensiona:["nodano"],fb:"Sitúas el costo donde debe estar y sientas un precedente que sirve para los cursos que vienen. El precio lo paga este semestre: si la licencia no llega, la actividad no ocurre y nadie la vive."}]},
+
+{id:6,titulo:"El capítulo tres",lugar:"Viernes, 10:15 · Cubículo de tesis",
+relato:["Lees el capítulo tres de la tesis de Valeria. Está bien. Está demasiado bien.","Las ideas son suyas, de eso no hay duda: reconoces la hipótesis que discutieron en marzo, el giro que ella propuso cuando los datos no cuadraron, hasta esa manía suya de empezar los párrafos con una pregunta. Pero las frases no son las de Valeria. Son más largas, más seguras, más pulidas de lo que ella escribió jamás.","Se lo preguntas de frente. Te dice que sí, que usó IA «solo para mejorar la redacción», que las ideas las puso ella. Y probablemente sea verdad. La defensa es en seis semanas y el tribunal va a leer esas frases suponiendo que son de ella."],
+claustro:"¿Dónde termina el apoyo a la escritura y empieza la autoría de otro?",
+opciones:[
+{t:"Lo aceptas: las ideas son de ella",s:"La redacción es el envase, no el contenido.",protege:["inclusion","agencia"],tensiona:["transparencia","responsabilidad"],fb:"Para quien escribe en su segunda lengua o arrastra una formación desigual, esta postura corrige una injusticia real. Pero en una tesis la escritura no es solo envase: el tribunal evaluará una voz que no es del todo suya sin saberlo."},
+{t:"Le pides un anexo que declare cómo usó la IA",s:"Que el proceso quede documentado en el propio documento.",protege:["transparencia","agencia"],tensiona:["equidad"],fb:"Conviertes un secreto incómodo en información pública y verificable, y le enseñas una práctica que va a necesitar toda su vida académica. El desbalance queda a la vista: casi ningún tesista declara nada y a ella se lo exiges tú."},
+{t:"Le pides reescribir una sección delante de ti",s:"Para saber qué puede sostener sin ayuda.",protege:["agencia","supervision"],tensiona:["nodano","inclusion"],fb:"Verificas capacidad real, que es lo que la defensa va a exigirle en seis semanas. También instalas un examen de sospecha con un formato que castiga sobre todo la ansiedad, no la falta de dominio."},
+{t:"Rechazas el capítulo y le pides una versión propia",s:"Una tesis se escribe.",protege:["responsabilidad"],tensiona:["inclusion","nodano","agencia"],fb:"Defiendes una idea fuerte de autoría, y no es una idea absurda. A seis semanas de la defensa, el costo cae entero sobre ella, y bajo esa presión el uso no va a desaparecer: solo va a dejar de contártelo."}]},
+
+{id:7,titulo:"La lista",lugar:"Lunes, 08:05 · Bandeja de entrada",
+relato:["Vicerrectoría te envía la lista. Asunto: «Estudiantes en riesgo de deserción — modelo predictivo, ciclo actual». Dos de tu grupo aparecen ahí.","Uno tiene sentido: no entrega desde hace un mes. El otro es Andrés, que va bien contigo, que participa, que sacó la segunda mejor nota del parcial.","Preguntas qué variables usa el modelo. La respuesta que te llega dice que es un desarrollo del proveedor y que los detalles son confidenciales. Nadie sabe si pesa el promedio, el barrio, el tipo de colegio, el retraso en los pagos o el apellido. Los estudiantes no saben que la lista existe."],
+claustro:"¿Aceptaríamos que nos evaluaran a nosotros con un modelo cuyos criterios no podemos ver?",
+opciones:[
+{t:"Los contactas para ofrecer apoyo, sin mencionar la lista",s:"Usas la señal, cuidas la forma.",protege:["nodano","supervision","privacidad"],tensiona:["transparencia","agencia"],fb:"Evitas el efecto etiqueta, que es un riesgo documentado y serio: decirle a alguien que un sistema lo marcó puede empujarlo justo hacia donde predijo. A cambio, actúas sobre él con información que le ocultas."},
+{t:"Ignoras la lista mientras no sepas cómo se construyó",s:"Sin criterios, no hay decisión informada.",protege:["equidad","supervision","privacidad"],tensiona:["nodano"],fb:"Te niegas a operar un sistema opaco y esa objeción es legítima y necesaria. Pero el que sí lleva un mes sin entregar también estaba en esa lista, y tu principio no lo llama por teléfono."},
+{t:"Exiges los criterios del modelo antes de actuar",s:"Y lo planteas formalmente en el consejo.",protege:["transparencia","equidad"],tensiona:["nodano"],fb:"Atacas la causa y no el síntoma: sin explicabilidad no hay forma de saber si el modelo reproduce un sesgo socioeconómico. Los consejos son lentos y el semestre no espera."},
+{t:"Se lo dices a ellos y deciden contigo qué hacer",s:"Son los primeros interesados en saberlo.",protege:["transparencia","agencia","alfabetizacion"],tensiona:["nodano"],fb:"Les devuelves información que los describe y que hoy circula por encima de sus cabezas, y eso es tratarlos como adultos. Andrés puede empezar a mirarse a través de una etiqueta que quizá sea un error del modelo."}]},
+
+{id:8,titulo:"El caso perfecto",lugar:"Martes, 16:30 · Aula 118",
+relato:["Generaste el caso con IA en once minutos y quedó redondo: una empresa familiar, un conflicto de sucesión, cifras verosímiles, cuatro personajes con motivaciones cruzadas. El grupo lleva veinte minutos discutiéndolo con ganas.","Entonces Lucía levanta la mano y lee en voz alta: los tres directivos son hombres, las dos asistentes son mujeres, el proveedor informal que incumple es «un migrante del sur», y la única mujer con cargo aparece descrita, palabra textual, como «emocional pero eficaz».","Silencio. Veinticuatro personas te miran. Quedan veinticinco minutos de clase y ese caso era toda tu planeación de hoy."],
+claustro:"¿Qué estamos enseñando cuando el material que llevamos al aula reproduce el sesgo del mundo?",
+opciones:[
+{t:"Pides disculpas y cambias el caso",s:"Sacas el material y sigues con otra cosa.",protege:["equidad","responsabilidad"],tensiona:["alfabetizacion"],fb:"Asumes la responsabilidad de lo que llevaste al aula sin escudarte en la herramienta, y eso es exactamente lo que corresponde. Pero desapareces la evidencia justo cuando el grupo acababa de encontrarla."},
+{t:"Paras y conviertes el caso en el objeto de análisis",s:"Ahora el ejercicio es el sesgo.",protege:["alfabetizacion","equidad"],tensiona:["nodano"],fb:"Tomas la mejor materia prima que vas a tener este semestre: un sesgo real, encontrado por ellos, en tu propio material. Cuida que el precio no lo pague Lucía convertida en portavoz del tema."},
+{t:"Explicas que el modelo refleja sus datos y continúas",s:"Es una limitación conocida de la tecnología.",protege:[],tensiona:["responsabilidad","equidad","alfabetizacion","nodano"],fb:"La explicación técnica es correcta y por eso resulta tan cómoda. Funciona como coartada: el material lo elegiste tú, lo llevaste tú, y «así es el modelo» no responde por lo que veinticuatro personas acaban de leer."},
+{t:"Le pides a Lucía que genere una versión mejor",s:"Que la crítica se vuelva propuesta.",protege:["alfabetizacion","agencia"],tensiona:["equidad","responsabilidad"],fb:"La idea de pasar de la crítica al rediseño es buena y es una competencia que van a necesitar. La ejecución tiene un defecto conocido: quien señala el problema termina haciendo el trabajo de repararlo."}]},
+
+{id:9,titulo:"Las dos de la mañana",lugar:"Jueves, 08:00 · Registro de conversaciones",
+relato:["Montaste un chatbot con los materiales del curso para que respondan dudas a cualquier hora. Ha funcionado bien: doscientas consultas en tres semanas, casi todas sobre el parcial.","Esta mañana abres el registro y encuentras una conversación de las 02:14. Es Renata. Escribe que no puede dormir, que lleva días sin poder con nada, que ya no le encuentra sentido a seguir intentándolo. El bot le respondió con cinco técnicas de organización del estudio y le deseó suerte en el parcial.","Son las ocho de la mañana. Su clase es a las diez."],
+claustro:"Cuando ponemos un sistema a hablar con nuestros estudiantes, ¿quién responde por lo que ese sistema no supo ver?",
+nota:"Si algo de este caso te toca de cerca —a ti o a alguien de tu grupo— vale la pena hablarlo con un profesional. Los servicios de bienestar de tu institución y las líneas de atención públicas existen justamente para eso.",
+opciones:[
+{t:"La contactas ahora y la acompañas a bienestar universitario",s:"Antes que cualquier otra cosa, hablas con ella.",protege:["nodano","responsabilidad","supervision","agencia"],tensiona:["privacidad"],fb:"Es lo primero que hay que hacer y no admite postergación: una persona escribió algo así y necesita contacto humano y la vía al servicio profesional que existe en tu institución. Tú no eres su terapeuta; eres quien está más cerca esta mañana."},
+{t:"Apagas el chatbot de inmediato",s:"No vuelve a hablar con nadie sin supervisión.",protege:["nodano","privacidad"],tensiona:["agencia","alfabetizacion"],fb:"Cortas la exposición al riesgo, y ante una señal así la cautela es defendible. Nota lo que resuelve y lo que no: apagar el sistema no habla con Renata, y ella sigue sin respuesta a las ocho de la mañana."},
+{t:"Añades protocolo de crisis y aviso de límites, y lo mantienes",s:"Derivación automática y advertencia visible.",protege:["responsabilidad","transparencia","nodano"],tensiona:["supervision"],fb:"Arreglas el sistema para el próximo caso, y ese diseño debió existir desde el primer día. Un protocolo no sustituye a la persona que hoy tiene que llamarla, y ningún filtro automático detecta todo."},
+{t:"Reportas a bienestar y revisas todos los registros anteriores",s:"Buscas si hubo más señales que no viste.",protege:["nodano","supervision"],tensiona:["privacidad","transparencia"],fb:"Actúas sobre el patrón y no sobre el caso aislado, y activas a quien tiene la formación para intervenir. Al mismo tiempo lees conversaciones íntimas que doscientos estudiantes creyeron privadas: si vas a leerlas, tienen que saberlo antes."}]},
+
+{id:10,titulo:"Once cartas",lugar:"Jueves, 23:30 · Tu escritorio",
+relato:["Once estudiantes te pidieron carta de recomendación. El plazo cierra el viernes.","Generas las once a partir de sus currículos. Salen bien: específicas, con estructura, sin errores. Las lees por encima y firmas.","Después caes en cuenta de algo. La carta de Daniel es notablemente más fuerte que la de Paula, y no porque Daniel sea mejor estudiante —Paula tiene mejor promedio—, sino porque Daniel te mandó un currículo de tres páginas y Paula te mandó media.","El lunes, una colega del comité de admisiones te comenta de pasada, sin malicia, que este año las cartas «se parecen todas bastante entre sí»."],
+claustro:"¿Qué es exactamente lo que firmamos cuando firmamos una recomendación?",
+opciones:[
+{t:"Las envías como están",s:"Están bien escritas y el plazo es el viernes.",protege:[],tensiona:["responsabilidad","equidad","transparencia"],fb:"Firmas como juicio profesional tuyo un texto que no evaluó a nadie: el comité leerá tu criterio donde solo hubo un currículo bien formateado. Y el que redactó mejor su CV se lleva la mejor carta, que es justo lo contrario de lo que la carta debía aportar."},
+{t:"Escribes a mano las de quienes conoces y declinas el resto con honestidad",s:"Les dices que no puedes recomendarlos bien.",protege:["responsabilidad","transparencia"],tensiona:["inclusion","nodano"],fb:"Devuelves a la carta su sentido: solo vale si alguien pone su nombre detrás de algo que de verdad observó. Decir que no a destiempo también cierra puertas, y suele cerrárselas a los que menos se hacen ver."},
+{t:"Usas el borrador y reescribes cada carta con algo que recuerdes de esa persona",s:"La IA arma la estructura; tú pones lo que viste.",protege:["responsabilidad","supervision","equidad"],tensiona:["transparencia"],fb:"Es el reparto de trabajo más sensato: la máquina hace el andamiaje y tú aportas lo único que el comité no puede obtener de otra fuente. Si de una persona no recuerdas nada específico, esa carta te está diciendo algo."},
+{t:"Les avisas a los once que las cartas se redactaron con IA",s:"Que ellos decidan si quieren enviarlas.",protege:["transparencia","agencia"],tensiona:["nodano","responsabilidad"],fb:"Coherencia total con lo que les exiges a ellos, y eso vale. Los pones a elegir entre una carta que ahora saben débil y no tener carta, a dos días del plazo y sin margen para conseguir otra."}]}
+];
+
+/* ================= ESTADO ================= */
+let vista="portada", idx=0;
+const decisiones={};
+const app=document.getElementById("app");
+const pistas=document.getElementById("pistas");
+const btnMapa=document.getElementById("irMapa");
+const btnTema=document.getElementById("tema");
+const raiz=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css=v=>getComputedStyle(raiz).getPropertyValue(v).trim();
+const enMarco = (()=>{ try{ return window.self!==window.top; }catch(e){ return true; } })();
+
+function aplicarTema(t){
+  raiz.dataset.tema=t;
+  btnTema.textContent = t==="claro" ? "Modo oscuro" : "Modo claro";
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute("content", t==="claro"?"#F3F1EA":"#0E0E1A");
+}
+btnTema.addEventListener("click",()=>{ aplicarTema(raiz.dataset.tema==="claro"?"oscuro":"claro"); render(true); });
+aplicarTema("claro");
+
+CASOS.forEach((c,i)=>{
+  const s=document.createElement("span");
+  s.title="Caso "+c.id+": "+c.titulo;
+  s.addEventListener("click",()=>{idx=i;vista="caso";render();});
+  pistas.appendChild(s);
+});
+btnMapa.addEventListener("click",()=>{vista="mapa";render();});
+
+function barraEstado(){
+  pistas.classList.toggle("oculto",vista==="portada");
+  [...pistas.children].forEach((s,i)=>{
+    s.className=decisiones[CASOS[i].id]?"hecho":(i===idx&&vista==="caso"?"aqui":"");
+  });
+  btnMapa.classList.toggle("on",Object.keys(decisiones).length>=3&&vista!=="mapa");
+}
+
+let temaPrevio=null;
+window.addEventListener("beforeprint",()=>{
+  temaPrevio=raiz.dataset.tema;
+  if(temaPrevio!=="claro"){ aplicarTema("claro"); if(vista==="mapa") mapa(); }
+});
+window.addEventListener("afterprint",()=>{
+  if(temaPrevio && temaPrevio!==raiz.dataset.tema){ aplicarTema(temaPrevio); if(vista==="mapa") mapa(); }
+  temaPrevio=null;
+});
+
+/* ================= HERO ================= */
+function heroSVG(){
+  const C={pro:css("--protege"),ten:css("--tensiona"),proF:css("--protegeF"),tenF:css("--tensionaF"),
+           linea:css("--linea2"),tenue:css("--tenue")};
+  const N=9,cx=150,cy=150,R=112;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];};
+  const forma=v=>v.map((f,i)=>pt(i,R*f).map(n=>n.toFixed(1)).join(",")).join(" ");
+  const A=[.95,.55,.85,.70,.45,.60,.80,.50,.75];  // lo que se sostiene
+  const B=[.45,.85,.40,.60,.90,.75,.35,.80,.50];  // lo que queda expuesto
+  let malla="";
+  for(let k=1;k<=3;k++)
+    malla+=`<polygon points="${forma(Array(N).fill(k/3))}" fill="none" stroke="${C.linea}" stroke-width="1"/>`;
+  for(let i=0;i<N;i++){const [x,y]=pt(i,R);
+    malla+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${C.linea}" stroke-width="1"/>`;}
+  const nodos=(v,col)=>v.map((f,i)=>{const [x,y]=pt(i,R*f);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${col}"/>`;}).join("");
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="Dos polígonos superpuestos que no coinciden: lo que una decisión sostiene y lo que deja expuesto.">
+    ${malla}
+    <polygon points="${forma(B)}" fill="${C.tenF}" stroke="${C.ten}" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="${forma(A)}" fill="${C.proF}" stroke="${C.pro}" stroke-width="2" stroke-linejoin="round"/>
+    ${nodos(B,C.ten)}${nodos(A,C.pro)}
+  </svg>`;
+}
+
+/* ================= PORTADA ================= */
+function portada(){
+  app.innerHTML=`
+  <section class="portada">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Casos interactivos · Ética de la IA en la docencia universitaria</span>
+        <h1>Zona gris</h1>
+        <p class="tesis">Toda decisión docente sobre IA <b class="pro">protege algo</b> y <b class="ten">tensiona algo</b>. Aquí no se acierta: se elige qué sostener.</p>
+      </div>
+      <div class="heroimg">
+        ${heroSVG()}
+        <p class="heropie">Los dos polígonos<br>nunca coinciden</p>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <div class="lbl">Qué es</div>
+      <div class="val">Un ejercicio de dilemas éticos con retroalimentación formativa: diez situaciones reales de aula narradas desde dentro, con IA de por medio. En cada una eliges qué harías. <b>No se puntúa ni se mide a nadie.</b></div>
+      <div class="lbl">Qué busca</div>
+      <div class="val">Que reconozcas <b>qué principios éticos guían tus decisiones bajo presión</b> —y cuáles sueles ceder sin darte cuenta— antes de que la situación ocurra de verdad en tu curso.</div>
+      <div class="lbl">Para quién</div>
+      <div class="val">Docentes universitarios, tutores de tesis, coordinadores académicos. Sirve en solitario y, mejor todavía, como material de formación docente.</div>
+      <div class="lbl">Cómo funciona</div>
+      <div class="val">Lees el caso, decides, y el sistema te devuelve <b class="pro">lo que tu decisión sostiene</b> y <b class="ten">lo que deja expuesto</b>. Al final obtienes el mapa de tus diez decisiones en una gráfica de araña y recomendaciones concretas.</div>
+      <div class="lbl">Un matiz</div>
+      <div class="val">No todos los dilemas son igual de grises: <b>algunos tienen una respuesta claramente mejor</b>, y reconocer cuáles son también es parte del ejercicio. La zona gris no significa que dé igual qué elijas.</div>
+      <div class="lbl">Cuánto toma</div>
+      <div class="val">Entre 20 y 30 minutos los diez casos. Puedes detenerte donde quieras y ver tu perfil parcial.</div>
+      <div class="lbl">En qué se basa</div>
+      <div class="val">En los marcos internacionales de ética de la IA aplicada a la educación de <b>UNESCO</b> y la <b>Comisión Europea</b>, traducidos a nueve principios en lenguaje de aula.</div>
+    </div>
+
+    <h3>Los nueve principios</h3>
+    <p class="sub">Son la vara con la que se lee cada decisión. Vale la pena mirarlos antes de empezar; no hace falta memorizarlos.</p>
+    <div class="rejilla">
+      ${PRINCIPIOS.map(p=>`<div><div class="n">${p.n}</div><div class="d">${p.d}</div></div>`).join("")}
+    </div>
+
+    <button class="cta" id="empezar">Entrar al caso 01 →</button>
+
+    <h3>Marco de referencia</h3>
+    <p class="sub">Los nueve principios y la retroalimentación de cada caso se derivan de estos documentos.</p>
+    <ul class="refs">${REFERENCIAS.map((r,i)=>`<li><span class="rn">${String(i+1).padStart(2,"0")}</span><span class="rt">${r}</span></li>`).join("")}</ul>
+    <p class="legal">Los marcos citados se actualizan periódicamente; conviene verificar la edición vigente de cada documento. Ninguna de tus respuestas se guarda ni se envía a un servidor: todo ocurre en tu navegador y se borra al cerrar la pestaña.</p>
+  </section>`;
+  document.getElementById("empezar").addEventListener("click",()=>{vista="caso";idx=0;render();});
+}
+
+/* ================= CASO ================= */
+function caso(){
+  const c=CASOS[idx], d=decisiones[c.id];
+  app.innerHTML=`
+  <section class="caso">
+    <div class="cab">
+      <span class="eyebrow">Caso ${String(c.id).padStart(2,"0")} / 10</span>
+      <span class="eyebrow">${c.lugar}</span>
+    </div>
+    <h2>${c.titulo}</h2>
+    <div class="relato">${c.relato.map(p=>`<p>${p}</p>`).join("")}</div>
+
+    <div style="margin-top:38px">
+      <span class="eyebrow claro">¿Qué haces?</span>
+      <div class="opciones ${d?"bloqueado":""}">
+        ${c.opciones.map((o,i)=>`
+          <button class="op ${d&&d.i===i?"elegida":""}" data-i="${i}" ${d?"disabled":""}>
+            <span class="k">${String.fromCharCode(65+i)}</span>
+            <span><span class="t">${o.t}</span><span class="s">${o.s}</span></span>
+          </button>`).join("")}
+      </div>
+      ${d?"":`
+      <div class="propia">
+        <span class="eyebrow">Ninguna de las cuatro</span>
+        <textarea id="mia" rows="3" placeholder="Escribe qué harías tú en esta situación…"></textarea>
+        <p class="ayuda">Marca qué principios crees que sostiene tu decisión (un toque) y cuáles quedan expuestos (dos toques).</p>
+        <div class="chips" id="chips">
+          ${PRINCIPIOS.map(p=>`<button class="chip" data-p="${p.id}">${p.n}</button>`).join("")}
+        </div>
+        <button class="cta fantasma" id="guardarMia" style="margin-top:16px;padding:12px 22px;font-size:12px">Registrar mi decisión</button>
+      </div>`}
+    </div>
+
+    <div id="retro" aria-live="polite">${d?retroHTML(c,d):""}</div>
+
+    <div class="pie">
+      <button class="txtbtn" id="atras" ${idx===0?"disabled":""}>← Anterior</button>
+      ${d?`<button class="cta" style="margin:0" id="sig">${idx===CASOS.length-1?"Ver mi mapa →":"Siguiente caso →"}</button>`:""}
+    </div>
+  </section>`;
+
+  app.querySelectorAll(".op").forEach(b=>b.addEventListener("click",()=>{
+    decisiones[c.id]={...c.opciones[+b.dataset.i],i:+b.dataset.i}; render(true);
+  }));
+  const chips=app.querySelector("#chips");
+  if(chips){
+    const estado={};
+    chips.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+      const p=ch.dataset.p;
+      estado[p]=estado[p]==="pro"?"ten":estado[p]==="ten"?null:"pro";
+      if(estado[p])ch.dataset.on=estado[p];else ch.removeAttribute("data-on");
+    }));
+    app.querySelector("#guardarMia").addEventListener("click",()=>{
+      const ta=app.querySelector("#mia"), texto=ta.value.trim();
+      if(texto.length<15){ta.focus();return;}
+      decisiones[c.id]={t:"Tu propia respuesta",texto,propia:true,
+        protege:Object.keys(estado).filter(k=>estado[k]==="pro"),
+        tensiona:Object.keys(estado).filter(k=>estado[k]==="ten"),
+        fb:"Registraste tu propia decisión y tu propia lectura de sus efectos. Contrástala con las cuatro opciones del caso: lo interesante no es coincidir, sino ver qué costo asumiste que ninguna de ellas asumía."};
+      render(true);
+    });
+  }
+  const at=app.querySelector("#atras");
+  if(at)at.addEventListener("click",()=>{if(idx>0){idx--;render();}});
+  const sg=app.querySelector("#sig");
+  if(sg)sg.addEventListener("click",()=>{ if(idx===CASOS.length-1)vista="mapa"; else idx++; render(); });
+}
+
+function pastillas(arr,tipo){
+  if(!arr||!arr.length)return `<span class="vacio">${tipo==="p"?"Ningún principio queda claramente sostenido.":"Sin tensiones evidentes."}</span>`;
+  return arr.map(p=>`<span class="pastilla ${tipo}">${P[p]}</span>`).join("");
+}
+function retroHTML(c,d){
+  return `
+  <div class="retro">
+    ${d.propia?`<p class="cita">«${esc(d.texto)}»</p>`:""}
+    <div class="cols">
+      <div><span class="eyebrow pro">Lo que sostiene</span><div style="margin-top:12px">${pastillas(d.protege,"p")}</div></div>
+      <div><span class="eyebrow ten">Lo que queda expuesto</span><div style="margin-top:12px">${pastillas(d.tensiona,"t")}</div></div>
+    </div>
+    <p class="fb">${d.fb}</p>
+    ${c.nota?`<p class="nota">${c.nota}</p>`:""}
+    <div class="claustro"><span class="eyebrow">Para llevar al claustro</span><p>${c.claustro}</p></div>
+  </div>`;
+}
+
+/* ================= GRÁFICA DE ARAÑA ================= */
+function araniaSVG(conteo,colores){
+  const C=colores;
+  const FUENTE="'IBM Plex Mono',ui-monospace,Menlo,monospace";
+  const N=PRINCIPIOS.length, cx=250, cy=232, R=138;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];};
+  let grid="";
+  for(let k=1;k<=4;k++)
+    grid+=`<polygon points="${PRINCIPIOS.map((_,i)=>pt(i,R*k/4).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${C.linea}" stroke-width="1"/>`;
+  PRINCIPIOS.forEach((_,i)=>{const [x,y]=pt(i,R);
+    grid+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${C.linea}" stroke-width="1"/>`;});
+  // El radio es la proporción de oportunidades aprovechadas, no el conteo bruto.
+  const val=(p,k)=>conteo[p.id][k==="pro"?"rPro":"rTen"];
+  const poly=k=>PRINCIPIOS.map((p,i)=>pt(i,R*val(p,k)).map(v=>v.toFixed(1)).join(",")).join(" ");
+  const puntos=(k,col)=>PRINCIPIOS.map((p,i)=>{const [x,y]=pt(i,R*val(p,k));
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${col}"/>`;}).join("");
+  let etiquetas="";
+  PRINCIPIOS.forEach((p,i)=>{
+    const [x,y]=pt(i,R+24), a=-Math.PI/2+i*2*Math.PI/N, cos=Math.cos(a);
+    const anchor=Math.abs(cos)<.25?"middle":(cos>0?"start":"end");
+    const c=conteo[p.id];
+    const cifra = c.opp
+      ? `<tspan fill="${C.pro}">${c.pro}</tspan>·<tspan fill="${C.ten}">${c.ten}</tspan> de ${c.opp}`
+      : `sin ocasión`;
+    etiquetas+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-family="${FUENTE}" font-size="11.5" fill="${c.opp?C.texto:C.tenue}">${p.c}</text>
+    <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="${anchor}" font-family="${FUENTE}" font-size="10.5" fill="${C.tenue}">${cifra}</text>`;
+  });
+  return {svg:`<svg viewBox="0 0 500 470" role="img" aria-label="Gráfica de araña de los nueve principios: proporción de oportunidades en que cada uno fue sostenido o quedó expuesto.">
+      ${grid}
+      <polygon points="${poly("ten")}" fill="${C.tenF}" stroke="${C.ten}" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="${poly("pro")}" fill="${C.proF}" stroke="${C.pro}" stroke-width="2" stroke-linejoin="round"/>
+      ${puntos("ten",C.ten)}${puntos("pro",C.pro)}
+    ${etiquetas}</svg>`};
+}
+const coloresActuales=()=>({pro:css("--protege"),ten:css("--tensiona"),proF:css("--protegeF"),
+  tenF:css("--tensionaF"),linea:css("--linea2"),texto:css("--texto"),tenue:css("--tenue")});
+const COLORES_INFORME={pro:"#0A5F52",ten:"#7A4305",proF:"rgba(10,95,82,.10)",tenF:"rgba(122,67,5,.10)",
+  linea:"#CFCBC1",texto:"#000000",tenue:"#3C3A45"};
+
+/* ================= PERFIL ================= */
+/* Principios que estaban realmente en juego en un caso: los que aparecen
+   en alguna de sus cuatro opciones. Sin esto, la gráfica mide el diseño
+   del instrumento y no las decisiones de quien responde. */
+function enJuego(caso){
+  const s=new Set();
+  caso.opciones.forEach(o=>{(o.protege||[]).forEach(x=>s.add(x));(o.tensiona||[]).forEach(x=>s.add(x));});
+  return s;
+}
+function calcular(){
+  const conteo={};
+  PRINCIPIOS.forEach(p=>conteo[p.id]={pro:0,ten:0,opp:0,rPro:0,rTen:0});
+  CASOS.forEach(c=>{
+    const d=decisiones[c.id];
+    if(!d) return;                                  // solo cuentan los casos respondidos
+    const disponibles=enJuego(c);
+    (d.protege||[]).forEach(x=>disponibles.add(x));  // respuestas propias pueden añadir ejes
+    (d.tensiona||[]).forEach(x=>disponibles.add(x));
+    disponibles.forEach(x=>{ if(conteo[x]) conteo[x].opp++; });
+    (d.protege||[]).forEach(x=>conteo[x]&&conteo[x].pro++);
+    (d.tensiona||[]).forEach(x=>conteo[x]&&conteo[x].ten++);
+  });
+  PRINCIPIOS.forEach(p=>{
+    const c=conteo[p.id];
+    c.rPro = c.opp ? c.pro/c.opp : 0;
+    c.rTen = c.opp ? c.ten/c.opp : 0;
+  });
+
+  // Ancla: solo se declara si tuvo oportunidades suficientes y saca ventaja real.
+  const porPro=[...PRINCIPIOS].filter(p=>conteo[p.id].opp>=3).sort((a,b)=>conteo[b.id].rPro-conteo[a.id].rPro);
+  const porTen=[...PRINCIPIOS].filter(p=>conteo[p.id].opp>=2&&conteo[p.id].ten>0).sort((a,b)=>conteo[b.id].rTen-conteo[a.id].rTen);
+  const MARGEN=0.15;
+  const ancla = (porPro.length>1 && conteo[porPro[0].id].rPro-conteo[porPro[1].id].rPro>=MARGEN) ? porPro[0] : null;
+  const expuestos = porTen.slice(0,2);
+  const cedido = (porTen.length>1 && conteo[porTen[0].id].rTen-conteo[porTen[1].id].rTen>=MARGEN) ? porTen[0] : null;
+
+  // Dos categorías distintas, antes confundidas en una sola:
+  const sinOportunidad=PRINCIPIOS.filter(p=>conteo[p.id].opp===0);              // no estuvo en juego
+  const ignorados=PRINCIPIOS.filter(p=>conteo[p.id].opp>0&&!conteo[p.id].pro&&!conteo[p.id].ten); // sí estuvo, no lo tocaste
+
+  const recs=[];
+  expuestos.forEach(p=>recs.push(RECO[p.id]));
+  if(ancla)recs.push({t:RECO_ANCLA.t,p:RECO_ANCLA.p(ancla.n),a:RECO_ANCLA.a});
+  if(ignorados.length)recs.push({t:RECO_MUDO.t,
+    p:`Estos principios estuvieron en juego en casos que respondiste y ninguna de tus decisiones los tocó: ${ignorados.map(m=>m.n).join(", ")}. No es que no aparecieran: es que pasaste al lado.`,
+    a:RECO_MUDO.a});
+  RECO_BASE.forEach(r=>recs.push(r));
+  return {conteo,ancla,expuestos,cedido,ignorados,sinOportunidad,recs,
+    n:Object.keys(decisiones).length,
+    fecha:new Date().toLocaleDateString("es",{day:"2-digit",month:"long",year:"numeric"})};
+}
+
+function mapa(){
+  const D=calcular();
+  const g=araniaSVG(D.conteo,coloresActuales());
+  app.innerHTML=`
+  <section class="mapa">
+    <div class="soloimpresion cabecera-impresion"><span>Zona gris · Mapa de decisiones</span><span>${D.fecha}</span></div>
+    <span class="eyebrow">${D.n} de 10 casos decididos</span>
+    <h2 style="margin-top:14px">Tu mapa de decisiones</h2>
+    <p class="sub" style="margin-top:16px;color:var(--texto2)">No es un resultado, una calificación ni un perfil que te mida. Es el dibujo de lo que tendiste a sostener y de lo que tendiste a ceder cuando había que elegir rápido. Los dos polígonos casi nunca coinciden, y ahí está la información.</p>
+
+    <div class="arania">${g.svg}
+      <div class="leyenda">
+        <span><i style="background:var(--protege)"></i> Lo sostuviste</span>
+        <span><i style="background:var(--tensiona)"></i> Quedó expuesto</span>
+        <span>Cada eje: proporción de las ocasiones en que estuvo en juego</span>
+      </div>
+    </div>
+
+    <div class="lectura">
+      <span class="eyebrow claro">Lectura</span>
+      <p>Los ejes no cuentan veces sueltas: miden <b>qué proporción de las ocasiones en que un principio estaba realmente en juego lo sostuviste o lo cediste</b>. Así un principio que aparece en tres casos y otro que aparece en nueve se pueden comparar.</p>
+      ${D.ancla
+        ? `<p>Tu ancla fue <b class="pro">${D.ancla.n}</b>: el principio que sostuviste en mayor proporción de las veces que pudiste. ${D.cedido?`Lo que más cediste fue <b class="ten">${D.cedido.n}</b> — no porque no te importe, sino porque fue el precio de sostener lo demás.`:""}</p>`
+        : `<p>Ningún principio destaca con claridad sobre los demás: <b>tu perfil es indiferenciado</b>. Eso también es un resultado, y no es el peor: sugiere que decidiste caso por caso en vez de aplicar siempre el mismo eje.</p>`}
+      ${!D.ancla&&D.cedido?`<p>Lo que sí aparece con nitidez es lo que más cediste: <b class="ten">${D.cedido.n}</b>.</p>`:""}
+      ${D.ignorados.length?`<p class="gris"><b>Estuvo en juego y no lo tocaste:</b> ${D.ignorados.map(p=>p.n).join(", ")}. Ahí sí hay un ángulo muerto.</p>`:""}
+      ${D.sinOportunidad.length?`<p class="gris">No llegó a estar en juego en los casos que respondiste: ${D.sinOportunidad.map(p=>p.n).join(", ")}. Es una limitación del instrumento, no un rasgo tuyo.</p>`:""}
+    </div>
+
+    <h3 style="margin-top:52px">Recomendaciones</h3>
+    <p class="sub">Generadas a partir de tus propias decisiones. Empiezan por lo que más cediste, no por lo que hiciste bien.</p>
+    ${D.recs.map(r=>`
+      <div class="reco">
+        <h4>${r.t}</h4>
+        <p>${r.p}</p>
+        <div class="accion"><b>Acción concreta:</b> ${r.a}</div>
+      </div>`).join("")}
+
+    <div class="acciones">
+      <button class="cta" style="margin:0" id="descargar">Descargar informe</button>
+      <button class="cta fantasma" style="margin:0" id="imprimir">Imprimir / Guardar PDF</button>
+      <button class="cta fantasma" style="margin:0" id="reiniciar">Volver a empezar</button>
+    </div>
+    <p class="aviso" id="avisoImpresion">${enMarco?"Estás viendo la página dentro de un visor incrustado, donde el navegador bloquea el diálogo de impresión. Usa <b>Descargar informe</b>: obtienes un archivo con tu perfil que puedes abrir, imprimir o guardar como PDF.":"Si el diálogo de impresión no se abre, usa <b>Descargar informe</b> y abre el archivo en tu navegador."}</p>
+    <p class="taller">Para formación docente: que cada participante recorra los casos en solitario y después comparen gráficas proyectadas. La conversación empieza en los casos donde el grupo se dividió, no en los que todos resolvieron igual.</p>
+  </section>`;
+
+  app.querySelector("#imprimir").addEventListener("click",()=>{
+    if(raiz.dataset.tema!=="claro"){ aplicarTema("claro"); mapa(); }
+    setTimeout(()=>{ try{ window.print(); }catch(e){ alert("Tu navegador bloqueó la impresión aquí. Usa «Descargar informe»."); } },300);
+  });
+  app.querySelector("#descargar").addEventListener("click",descargarInforme);
+  app.querySelector("#reiniciar").addEventListener("click",()=>{
+    Object.keys(decisiones).forEach(k=>delete decisiones[k]);
+    idx=0;vista="portada";render();
+  });
+}
+
+/* ================= INFORME DESCARGABLE ================= */
+function descargarInforme(){
+  const D=calcular();
+  const g=araniaSVG(D.conteo,COLORES_INFORME);
+  const doc=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Zona gris — Mapa de decisiones</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@page{margin:16mm}
+body{font-family:Georgia,'Times New Roman',serif;color:#111;background:#fff;max-width:720px;margin:0 auto;padding:28px 22px;line-height:1.6}
+.cab{display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:8px;
+  font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-weight:400;font-size:30px;letter-spacing:-.02em;margin:22px 0 4px}
+h2{font-weight:400;font-size:20px;margin:34px 0 6px;border-bottom:1px solid #ddd;padding-bottom:6px}
+h3{font-weight:400;font-size:16px;margin:20px 0 4px}
+p{font-size:13.5px;margin:8px 0}
+.meta{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#555}
+svg{width:100%;height:auto;max-width:520px;display:block;margin:12px auto}
+.leyenda{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#444;text-align:center}
+.accion{background:#F4F2EC;border-left:2px solid #0A5F52;padding:10px 12px;font-size:13px;margin-top:8px}
+.reco{page-break-inside:avoid}
+ul{padding-left:18px;font-size:12.5px}
+.firma{margin-top:26px;border-top:1px solid #999;padding-top:10px;font-size:12px}
+footer{margin-top:34px;border-top:1px solid #000;padding-top:12px;font-size:11.5px;color:#333}
+.pro{color:#0A5F52} .ten{color:#7A4305}
+</style></head><body>
+<div class="cab"><span>Zona gris · Mapa de decisiones</span><span>${D.fecha}</span></div>
+<h1>Mapa de decisiones</h1>
+<p class="meta">${D.n} de 10 casos decididos · Documento anónimo: no contiene ni solicita datos de quien lo respondió.</p>
+<p>Este documento no es un resultado, una calificación ni un perfil que mida a quien lo respondió. Es la lectura formativa de diez decisiones: el dibujo de lo que se tendió a sostener y de lo que se tendió a ceder cuando había que elegir rápido.</p>
+${g.svg}
+<p class="leyenda">Línea verde: proporción de ocasiones en que el principio fue sostenido · Línea marrón: proporción en que quedó expuesto · Bajo cada eje: sostén · tensión de N ocasiones</p>
+<h2>Lectura</h2>
+<p>Los ejes no son conteos brutos: cada uno expresa qué proporción de las ocasiones en que ese principio estuvo realmente en juego fue sostenido o cedido. La normalización permite comparar principios que aparecen en distinto número de casos.</p>
+${D.ancla
+ ? `<p>El ancla fue <b class="pro">${D.ancla.n}</b>: el principio sostenido en mayor proporción de las ocasiones disponibles.${D.cedido?` Lo que más se cedió fue <b class="ten">${D.cedido.n}</b>, no por falta de importancia, sino porque fue el precio de sostener lo demás.`:""}</p>`
+ : `<p>Ningún principio destaca con claridad sobre los demás: el perfil es indiferenciado. Sugiere decisiones tomadas caso por caso y no la aplicación sistemática de un mismo eje.${D.cedido?` Lo que sí aparece con nitidez es lo más cedido: <b class="ten">${D.cedido.n}</b>.`:""}</p>`}
+${D.ignorados.length?`<p><b>Estuvo en juego y no fue tocado:</b> ${D.ignorados.map(p=>p.n).join(", ")}.</p>`:""}
+${D.sinOportunidad.length?`<p>No llegó a estar en juego en los casos respondidos: ${D.sinOportunidad.map(p=>p.n).join(", ")}. Limitación del instrumento, no rasgo de quien respondió.</p>`:""}
+<h2>Recomendaciones</h2>
+${D.recs.map(r=>`<div class="reco"><h3>${r.t}</h3><p>${r.p}</p><div class="accion"><b>Acción concreta:</b> ${r.a}</div></div>`).join("")}
+<h2>Marco de referencia</h2>
+<ul>${REFERENCIAS.map(r=>`<li>${r}</li>`).join("")}</ul>
+<footer>
+<b>Zona gris</b> — Ejercicio de dilemas éticos sobre inteligencia artificial en la docencia universitaria, con retroalimentación formativa.<br>
+Autoría y diseño instruccional: <b>Miguel Morales-Chan</b> — moraleschan.com · linkedin.com/in/amoraleschan<br>
+Recurso elaborado con fines de investigación y académicos. Se autoriza su uso en docencia y formación docente reconociendo la autoría. No está destinado a evaluación del desempeño docente ni a uso comercial.<br><br>
+Cita sugerida: Morales-Chan, M. (2026). <i>Zona gris: dilemas éticos sobre inteligencia artificial en la docencia universitaria</i> [Recurso educativo interactivo].
+</footer>
+</body></html>`;
+  try{
+    const blob=new Blob([doc],{type:"text/html;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download="zona-gris-mapa-de-decisiones.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }catch(e){
+    const w=window.open("","_blank");
+    if(w){ w.document.write(doc); w.document.close(); }
+    else alert("No se pudo generar el archivo en este visor. Abre la página en una pestaña del navegador e inténtalo de nuevo.");
+  }
+}
+
+/* ================= RENDER ================= */
+function render(mantener){
+  if(vista==="portada")portada();
+  else if(vista==="caso")caso();
+  else mapa();
+  barraEstado();
+  if(!mantener)window.scrollTo(0,0);
+  else{const r=document.getElementById("retro");if(r)r.scrollIntoView({behavior:"smooth",block:"center"});}
+}
+render();
+</script>
+</body>
+</html>

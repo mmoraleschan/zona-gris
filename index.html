@@ -7,6 +7,7 @@
 <meta name="description" content="Ejercicio de dilemas éticos sobre el uso de inteligencia artificial en la docencia universitaria, con retroalimentación formativa. Autor: Miguel Morales-Chan. Basado en los marcos de UNESCO y la Comisión Europea.">
 <meta name="author" content="Miguel Morales-Chan">
 <meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='40' cy='32' r='17'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='24' cy='32' r='17' fill='%2300A38F'/%3E%3Ccircle cx='40' cy='32' r='17' fill='%23F0592B'/%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle cx='24' cy='32' r='17' fill='%235E5E6E'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -20,6 +21,7 @@
   --protege:#0B6B5D; --tensiona:#8C4E06;
   --protegeF:rgba(11,107,93,.12); --tensionaF:rgba(140,78,6,.12);
   --sombra:0 1px 2px rgba(20,18,40,.07);
+  --logoA:#00A38F; --logoB:#F0592B; --logoGris:#5E5E6E;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --cuerpo:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --util:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -31,6 +33,7 @@
   --protege:#6FE6CC; --tensiona:#FFC262;
   --protegeF:rgba(111,230,204,.16); --tensionaF:rgba(255,194,98,.16);
   --sombra:none;
+  --logoA:#2FD9C0; --logoB:#FF8352; --logoGris:#9A9AAE;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--fondo);color:var(--texto)}
@@ -62,6 +65,11 @@ b.pro,strong.pro{color:var(--protege)} b.ten,strong.ten{color:var(--tensiona)}
 .hero{display:grid;grid-template-columns:1fr 290px;gap:44px;align-items:center}
 h1{font-family:var(--display);font-weight:300;font-size:clamp(2.9rem,10.5vw,5.4rem);line-height:1;
   letter-spacing:-.035em;margin:14px 0 0;white-space:nowrap}
+.logotipo{display:flex;align-items:center;gap:clamp(12px,2.4vw,20px);margin-top:18px}
+.logotipo .marca{width:clamp(52px,12vw,84px);height:auto;flex:none;display:block}
+.logotipo .palabra{font-family:var(--display);font-weight:300;letter-spacing:-.035em;
+  font-size:clamp(2.5rem,9.5vw,4.9rem);line-height:.95;white-space:nowrap;color:var(--texto)}
+#barra .marcachica{width:20px;height:20px;flex:none;display:block}
 .tesis{font-family:var(--display);font-weight:300;font-size:clamp(1.25rem,3.4vw,1.75rem);
   line-height:1.45;margin:26px 0 0;max-width:34ch}
 .tesis b{font-weight:400}
@@ -104,6 +112,10 @@ h2{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,7.5vw,3.4re
 .relato{margin-top:26px;max-width:60ch}
 .relato p{font-family:var(--display);font-weight:300;font-size:19px;line-height:1.68;color:var(--texto2);margin:0 0 18px}
 .relato p:first-child{color:var(--texto)}
+.fichacaso{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-top:30px;
+  padding:22px;background:var(--tarjeta);border:1px solid var(--linea2);border-radius:3px;box-shadow:var(--sombra)}
+.fichacaso p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--texto2)}
+@media (max-width:600px){.fichacaso{grid-template-columns:1fr;gap:16px;padding:18px}}
 .opciones{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .op{display:flex;gap:12px;text-align:left;background:var(--tarjeta);border:1px solid var(--linea2);
   border-radius:3px;padding:16px 18px;transition:border-color .2s,opacity .25s;width:100%;box-shadow:var(--sombra)}
@@ -153,6 +165,12 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
   margin-top:26px;box-shadow:var(--sombra)}
 .lectura p{font-size:16px;line-height:1.7;margin:12px 0 0;color:var(--texto)}
 .lectura p.gris{color:var(--tenue)}
+.lectura p.metrica{font-size:14.5px;color:var(--tenue);line-height:1.6;
+  border-bottom:1px solid var(--linea2);padding-bottom:16px}
+.hecho{margin-top:20px;padding-left:14px;border-left:2px solid var(--linea)}
+.hecho p{margin-top:6px;font-size:16px;line-height:1.65}
+.cierre{margin-top:24px;padding-top:18px;border-top:1px dashed var(--linea)}
+.cierre p{font-family:var(--display);font-weight:400;font-size:18.5px;line-height:1.5;margin-top:8px}
 .reco{border-top:1px solid var(--linea);padding-top:18px;margin-top:22px}
 .reco h4{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.35;margin:0}
 .reco p{font-size:15.5px;line-height:1.65;color:var(--texto2);margin:8px 0 0}
@@ -215,6 +233,7 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
 <body>
 
 <div id="barra">
+  <span id="marcabarra" style="display:flex"></span>
   <span class="marca">Zona gris</span>
   <div id="pistas" class="oculto"></div>
   <button class="mini" id="tema">Modo oscuro</button>
@@ -316,95 +335,105 @@ const RECO_BASE=[
 /* ================= CASOS ================= */
 const CASOS = [
 {id:1,titulo:"Profesor Nano Banana",lugar:"Domingo, 23:10 · Tu casa",
-relato:["Llevas todo el semestre siendo el profesor que sí. Cada lunes recomiendas una herramienta nueva, compartes tus prompts en el grupo, les dices que el que no aprenda a trabajar con IA se va a quedar atrás. En el chat del curso te bautizaron «profesor Nano Banana» y el apodo te hizo gracia: lo llevas con orgullo.","Es domingo por la noche y abres la entrega de Mariana. Es impecable. Estructura limpia, fuentes citadas, un análisis que en clase nunca te dio. Al final, en una nota que no le pediste, escribe: «Profe, hice todo el trabajo con IA, tal como nos enseñó. Le adjunto el historial de mis prompts por si le sirve.»","No hay una sola línea en tu programa que diga dónde estaba el límite. Nunca lo pusiste. Las notas se cierran el martes."],
+relato:["Llevas todo el semestre siendo el profesor que sí. Cada lunes recomiendas una herramienta nueva, compartes tus prompts, repites que quien no aprenda a trabajar con IA se va a quedar atrás. En el chat del curso te bautizaron «profesor Nano Banana».","Varias veces te preguntaron hasta dónde podían usarla. Respondiste que usaran su criterio.","Abres la entrega de Mariana. Estructura limpia, fuentes citadas, un análisis que en clase nunca te dio. Al final, en una nota que no le pediste: «Profe, hice todo el trabajo con IA, tal como nos enseñó. Le adjunto el historial de mis prompts.»","Son treinta y cuatro estudiantes. Es la única que declara algo."],
+ficha:{juego:"La nota de una entrega final y la regla que regirá el resto del semestre.",sabes:"Que usó IA para todo el trabajo y que lo declaró sin que se lo pidieras. Tu rúbrica evalúa capacidad de análisis propio.",nosabes:"Si comprende lo que entregó. Cuántos de los otros treinta y tres hicieron lo mismo sin decirlo.",plazo:"Las notas cierran el martes. El martes es también tu última sesión antes del examen final."},
 claustro:"¿Cuántas de nuestras reglas sobre IA existen solo en nuestra cabeza?",
 opciones:[
-{t:"Calificas el trabajo como está",s:"No hubo regla; no puedes aplicarla hacia atrás.",protege:["transparencia","responsabilidad","equidad"],tensiona:["alfabetizacion","agencia"],fb:"Asumes el costo de tu propia omisión en vez de trasladárselo a ella, y eso es coherente: la regla no existía. Pero calificas un producto sin saber si hubo aprendizaje detrás, y le confirmas a Mariana que entregar es lo mismo que aprender."},
-{t:"La citas a una oral de diez minutos",s:"Que te explique qué hizo, qué descartó y por qué. Calificas eso.",protege:["alfabetizacion","agencia","supervision"],tensiona:["equidad","transparencia"],fb:"Mueves la evaluación del artefacto al criterio, que es exactamente donde la IA la empuja a estar. El problema es de trato: le impones a ella un requisito que el resto no tuvo, por haber sido la única honesta."},
-{t:"Le bajas la nota por falta de trabajo propio",s:"El fondo del asunto es que no lo escribió ella.",protege:["agencia"],tensiona:["transparencia","responsabilidad","equidad"],fb:"Sancionas una conducta que tú promoviste y que nadie prohibió, y castigas la declaración: la lección que aprende el grupo es que conviene no contar. Es la vía más rápida para que el uso de IA se vuelva invisible en tu curso."},
-{t:"La calificas y abres la clase del martes a escribir las reglas juntos",s:"Con ellos, no para ellos, y desde ahí en adelante.",protege:["responsabilidad","transparencia","agencia"],tensiona:["equidad"],fb:"Conviertes tu error en el contenido de la clase y reparas hacia adelante, que suele ser lo más honesto que se puede hacer a mitad de semestre. Queda una deuda: los que se autolimitaron todo el semestre ya pagaron por una regla que nunca existió."}]},
+{t:"Calificas el trabajo como está",s:"No hubo regla previa; no puedes inventarla al cerrar notas.",protege:["transparencia","responsabilidad","equidad"],tensiona:["alfabetizacion","agencia"],fb:"Asumes el costo de tu propia omisión en vez de trasladárselo a ella, y la irretroactividad es un principio serio, no una excusa. Pero calificas un producto sin saber si hubo aprendizaje detrás, y le confirmas al grupo que entregar y aprender son lo mismo."},
+{t:"La citas a una oral de diez minutos",s:"Como en una defensa: que sostenga lo que entregó.",protege:["alfabetizacion","agencia","supervision"],tensiona:["equidad","transparencia"],fb:"Mueves la evaluación del artefacto al criterio, que es donde la IA la empuja a estar. El problema es aritmético antes que ético: con treinta y cuatro estudiantes no puedes hacerlo con todos, así que se lo impones a la única que fue honesta."},
+{t:"Calificas contra la rúbrica: el análisis propio no está demostrado",s:"No es sanción: la competencia evaluada no aparece por ningún lado.",protege:["agencia","supervision"],tensiona:["transparencia","equidad"],fb:"El argumento es sólido y no es punitivo: si la rúbrica evalúa análisis propio, no puedes dar por demostrado lo que no viste. Lo que falla es que ese criterio nunca estuvo escrito, y quien paga por la ambigüedad es la única que te contó la verdad."},
+{t:"Calificas y dedicas la sesión del martes a escribir las reglas con ellos",s:"A costa del repaso previo al examen final.",protege:["responsabilidad","transparencia","agencia"],tensiona:["equidad","nodano"],fb:"Conviertes tu error en contenido y reparas hacia adelante. El precio no es simbólico: le quitas a treinta y cuatro personas la última sesión de repaso antes del final, y quienes se autolimitaron todo el semestre ya pagaron por una regla que nunca existió."}]},
 
 {id:2,titulo:"Ochenta y siete por ciento",lugar:"Martes, 07:40 · Tu oficina",
-relato:["El detector marca el ensayo de Sofía García en 87 % de probabilidad de texto generado. Es el número más alto del grupo.","Sofía es la estudiante que se sienta adelante y toma notas a mano. La que pregunta cuando nadie pregunta. La que lleva tres semestres sin entregar nada tarde y cuyo promedio es el más alto del curso. Este ensayo era el requisito final: había que entregarlo en inglés para el congreso estudiantil.","La llamas. No lo niega ni un segundo: lo escribió ella en español —te muestra el archivo, con el control de cambios de tres semanas de trabajo— y usó IA para traducirlo al inglés, porque su inglés escrito no alcanza para un texto académico. La empresa del detector reconoce en su propia web que produce falsos positivos, sobre todo con texto traducido y con hablantes no nativos. Nada en tu programa dice qué pasa con la traducción. Solo tienes el número."],
+relato:["El detector marca el ensayo de Sofía García en 87 % de probabilidad de texto generado. Es el número más alto del grupo, y el sistema envió el reporte automáticamente a coordinación.","Sofía es la estudiante que se sienta adelante y toma notas a mano. Tres semestres sin entregar tarde, el promedio más alto del curso.","La llamas. No lo niega: escribió el ensayo en español —te muestra el archivo con tres semanas de control de cambios— y lo tradujo al inglés con IA.","El resultado de aprendizaje del curso, escrito en el programa desde enero, dice: «comunicar hallazgos de investigación en inglés académico»."],
+ficha:{juego:"La nota final, y un reporte que ya salió de tu curso.",sabes:"Que redactó el contenido en español. Que la competencia evaluada era comunicar en inglés académico. Que el proveedor del detector admite falsos positivos con texto traducido.",nosabes:"Si el 87 % se explica solo por la traducción. Si el reglamento te obliga a actuar sobre el reporte.",plazo:"Coordinación pide tu respuesta el viernes."},
 claustro:"¿Puede una herramienta ser al mismo tiempo la prueba, el policía y el juez de nuestros estudiantes?",
 opciones:[
-{t:"Aplicas la sanción con base en el porcentaje",s:"El sistema marcó 87 %; el sistema está para algo.",protege:[],tensiona:["supervision","equidad","nodano","inclusion"],fb:"Conviertes una estimación estadística en una acusación sobre una persona, y le das al detector los tres papeles a la vez: prueba, policía y juez. Ninguna de estas herramientas puede sostener eso, y su error no cae al azar: recae sobre quien traduce y sobre quien no escribe en su lengua materna."},
-{t:"Ignoras el detector y calificas normal",s:"Si no sirve como prueba, no sirve para nada.",protege:["nodano","supervision","inclusion"],tensiona:["transparencia","alfabetizacion"],fb:"Evitas el daño mayor, que es acusar sin pruebas, y eso ya es bastante. Pero dejas sin nombrar la pregunta de fondo —qué cuenta como trabajo propio cuando media una traducción automática— y el grupo se queda sin saber la respuesta para la próxima entrega."},
-{t:"Revisas con ella el borrador en español y acuerdan cómo se declara la traducción",s:"Tu criterio decide; el detector solo levantó la mano.",protege:["supervision","responsabilidad","inclusion","nodano"],tensiona:["privacidad"],fb:"Devuelves la decisión a donde pertenece: el detector señala, no dictamina, y tú evalúas evidencia que sí dice algo. Además reparas hacia adelante fijando la regla que faltaba. El costo, aunque menor, es real: le pediste abrir su proceso para despejar una sospecha que nació de un número."},
-{t:"Le bajas la nota por traducir con IA sin declararlo",s:"Aunque el fondo sea suyo, la forma no la escribió ella.",protege:["agencia"],tensiona:["transparencia","equidad","inclusion"],fb:"Aplicas una regla que no existía cuando ella entregó, y la aplicas justo sobre la barrera del idioma: penalizas más a quien no escribe en inglés que a quien nació escribiéndolo. La lección que aprende el grupo no es «no traduzcas», es «no cuentes que tradujiste»."}]},
+{t:"Aplicas el procedimiento que marca el reporte",s:"La norma existe y se aplica igual para todos.",protege:["equidad"],tensiona:["supervision","nodano","inclusion"],fb:"La aplicación uniforme de una norma no es arbitrariedad, y saltártela para tu mejor estudiante sería su propia forma de privilegio. Pero conviertes una estimación estadística en un dictamen sobre una persona, y el error de esa herramienta no cae al azar: cae sobre quien traduce."},
+{t:"Cierras el caso: el reporte no prueba nada",s:"Y así se lo comunicas a coordinación, por escrito.",protege:["nodano","supervision","inclusion"],tensiona:["transparencia","responsabilidad"],fb:"Te plantas donde hay que plantarse: sin más evidencia que un porcentaje, no hay caso. El costo es que dejas sin resolver la pregunta que el propio curso plantea —si traducir con IA cumple o no el resultado de aprendizaje— y el resto del grupo se queda sin saberlo para la próxima entrega."},
+{t:"Revisas con ella el borrador y acuerdan cómo se declara la traducción",s:"Tu criterio decide; el detector solo levantó la mano.",protege:["supervision","responsabilidad","inclusion","nodano"],tensiona:["privacidad"],fb:"Devuelves la decisión a donde pertenece y reparas hacia adelante fijando la regla que faltaba. El costo, menor pero real, es que le pediste abrir su proceso de escritura para despejar una sospecha que nació de un número."},
+{t:"Evalúas contra el resultado de aprendizaje declarado",s:"La competencia era escribir en inglés académico, y eso lo hizo la máquina.",protege:["agencia","equidad"],tensiona:["inclusion","nodano"],fb:"Es el argumento más difícil de refutar: no evalúas honestidad, evalúas una competencia que estaba escrita desde enero y que el texto no demuestra. Y también es el que más pesa sobre quien no escribe en su lengua materna, que es exactamente a quien la universidad dice querer incluir."}]},
 
 {id:3,titulo:"Ciento veinte ensayos",lugar:"Jueves, 21:00 · Cocina",
-relato:["Ciento veinte ensayos finales. Tres días. Tu madre lleva dos semanas en el hospital y tú llevas dos semanas durmiendo cuatro horas.","En una noche montas un prompt con tu rúbrica, tus criterios, tus ejemplos de nota alta y nota baja. Corriges quince a mano para comparar y el modelo coincide contigo en trece. Los otros dos son casos de frontera donde tú tampoco estabas seguro.","En dieciocho minutos tendrías los ciento veinte corregidos, con comentarios más largos y más específicos de los que tú alcanzarías a escribir a mano a las tres de la mañana. Nadie te preguntó cómo corriges. En el programa no dice nada."],
+relato:["Ciento veinte ensayos finales. Tres días. Llevas dos semanas durmiendo cuatro horas por una situación familiar que no vas a explicarle a nadie.","Montas un prompt con tu rúbrica, tus criterios y tus ejemplos de nota alta y baja. Corriges quince a mano para comparar: el modelo coincide contigo en trece. Los dos restantes son casos de frontera donde tú tampoco estabas seguro.","En dieciocho minutos tendrías los ciento veinte, con comentarios más largos y específicos de los que escribirías a mano a las tres de la mañana.","Tu institución no tiene norma sobre esto. Nadie te ha preguntado cómo corriges."],
+ficha:{juego:"Ciento veinte calificaciones finales y el método con que las produces.",sabes:"Que en quince ensayos de prueba el modelo coincidió con tu criterio en trece. Que no existe norma institucional.",nosabes:"Qué hará en los ciento cinco restantes. Cuántos estudiantes pedirían revisión si lo declaras.",plazo:"Tres días. Doce estudiantes necesitan la nota cerrada para renovar beca."},
 claustro:"Si les exigimos que declaren su uso de IA, ¿qué nos exime de declarar el nuestro?",
 opciones:[
-{t:"Lo usas y no lo mencionas",s:"El resultado es mejor que lo que darías agotado.",protege:[],tensiona:["transparencia","responsabilidad","supervision","equidad"],fb:"Puede que la calificación sea más consistente que la tuya a las tres de la mañana; eso es cierto y vale reconocerlo. Lo que no sobrevive es la asimetría: exiges una declaración que tú no haces, sobre la decisión que más consecuencias tiene para ellos."},
-{t:"Lo usas, se los dices, y ofreces revisión humana a quien la pida",s:"Declaras el método y dejas una puerta abierta.",protege:["transparencia","supervision"],tensiona:["equidad"],fb:"La declaración cambia la naturaleza del acto: pasa de ser algo que ocultas a un método que puedes defender, y el derecho a revisión mantiene a un humano al final de la cadena. El costo es que solo reclamará quien se atreva, y los que se atreven suelen ser siempre los mismos."},
-{t:"Corriges tú una muestra y dejas que la IA haga el resto",s:"Un híbrido con control aleatorio.",protege:["supervision"],tensiona:["equidad","transparencia"],fb:"Mantienes control de calidad sobre el sistema, que es lo que hace un supervisor. Pero unos estudiantes reciben tu juicio y otros no, sin que ninguno lo sepa ni lo haya elegido."},
-{t:"Pides prórroga y corriges a mano",s:"Aunque te cueste a ti y a ellos la espera.",protege:["responsabilidad","supervision","agencia"],tensiona:["nodano"],fb:"Sostienes que evaluar es un acto de juicio profesional que no se delega, y eso tiene un peso que no conviene subestimar. La pregunta incómoda es si la resistencia es un principio o es orgullo cobrado en salud propia y en semanas de espera para ellos."}]},
+{t:"Lo usas y no lo mencionas",s:"Un mismo criterio aplicado ciento veinte veces, sin fatiga.",protege:["equidad"],tensiona:["transparencia","responsabilidad","supervision"],fb:"El argumento de consistencia es real y conviene no despacharlo: un criterio estable es más equitativo que el tuyo degradándose de madrugada. Lo que no sobrevive es la asimetría: exiges una declaración que tú no haces, sobre la decisión con más consecuencias para ellos."},
+{t:"Lo usas, lo declaras, y ofreces revisión humana a quien la pida",s:"Y asumes las revisiones que lleguen.",protege:["transparencia","supervision"],tensiona:["equidad","nodano"],fb:"Declararlo convierte un secreto en un método que puedes defender. Pero calcula el costo antes: si treinta piden revisión, harás a mano y peor el trabajo que intentabas evitar, y quienes se atreven a pedirla suelen ser siempre los mismos."},
+{t:"Corriges tú una muestra y dejas que la IA haga el resto",s:"Control de calidad sobre el sistema, como cualquier supervisor.",protege:["supervision"],tensiona:["equidad","transparencia"],fb:"Es lo que hace un supervisor competente con cualquier proceso automatizado, y en términos de calidad probablemente funcione. Pero unos estudiantes reciben tu juicio y otros no, sin que ninguno lo sepa ni lo haya elegido."},
+{t:"Pides prórroga y corriges a mano",s:"Evaluar es un acto de juicio que no se delega.",protege:["responsabilidad","supervision","agencia"],tensiona:["nodano","equidad"],fb:"Sostienes una idea fuerte de lo que significa evaluar, y no es una idea nostálgica. El precio tiene nombre: doce personas que necesitan la nota para renovar beca la reciben tarde, y la calidad de lo que corrijas sin dormir es una apuesta."}]},
 
 {id:4,titulo:"Gratis para docentes",lugar:"Lunes, 12:20 · Sala de profesores",
-relato:["Una plataforma te ofrece analítica de aprendizaje sin costo para docentes. Subes las entregas del curso y te devuelve un panel: quién está bajando, quién no ha entrado en once días, qué concepto no entendió el 40 % del grupo.","La demo te deja mudo. Detecta en la semana tres a los que tú detectas en la semana diez, cuando ya es tarde.","Para funcionar necesita los nombres, las calificaciones y el texto completo de los trabajos. En la cláusula 7.4 de los términos, en un párrafo que nadie lee, dice que los contenidos cargados pueden usarse para mejorar sus modelos. Los estudiantes no saben que existe esta plataforma. La universidad no tiene política al respecto."],
+relato:["Una plataforma ofrece analítica de aprendizaje sin costo para docentes. Subes las entregas y devuelve un panel: quién está bajando, quién no entra hace once días, qué concepto no entendió el 40 % del grupo.","En la demo detecta en la semana tres a los que tú detectas en la semana diez, cuando ya es tarde.","Para funcionar necesita nombres, calificaciones y el texto completo de los trabajos. La cláusula 7.4 de los términos dice que los contenidos cargados pueden usarse para mejorar sus modelos.","El semestre pasado perdiste cuatro estudiantes por abandono. Tres de ellos habían dejado de entregar semanas antes de que lo notaras."],
+ficha:{juego:"Los datos de treinta y ocho estudiantes y tu capacidad de detectar a tiempo a quien se está cayendo.",sabes:"Que la cláusula 7.4 autoriza el uso de los contenidos para entrenar sus modelos. Que el semestre pasado no detectaste a tiempo a cuatro personas.",nosabes:"Qué hace exactamente la plataforma con los textos. Si tu universidad lo permitiría, porque no tiene política.",plazo:"El semestre empieza en dos semanas. Un contrato institucional tarda meses."},
 claustro:"¿De quién son los trabajos que nuestros estudiantes nos entregan?",
 opciones:[
-{t:"Subes todo: es gratis y te sirve",s:"El beneficio pedagógico es evidente.",protege:[],tensiona:["privacidad","transparencia","responsabilidad","agencia"],fb:"El beneficio es real y por eso la decisión es tentadora. Pero entregas datos que no son tuyos, a un tercero que los usará para su producto, sin que sus dueños lo sepan: el precio del panel lo pagan ellos sin enterarse."},
-{t:"Subes los datos anonimizados",s:"Sin nombres, solo códigos.",protege:["privacidad"],tensiona:["transparencia","responsabilidad"],fb:"Reduces el riesgo de identificación directa, que no es poco. Con textos largos la anonimización es más frágil de lo que parece, y sigue sin haber consentimiento: quitar el nombre no convierte el trabajo en tuyo."},
-{t:"No la usas y pides a la institución una herramienta con contrato",s:"Que alguien firme quién responde por esos datos.",protege:["privacidad","responsabilidad","transparencia"],tensiona:["nodano"],fb:"Pones la protección de datos donde corresponde, que es en un contrato institucional y no en el criterio individual de cada docente. Mientras tanto, los estudiantes que se están cayendo este semestre siguen sin ser detectados a tiempo."},
-{t:"Se lo explicas al grupo y pides consentimiento individual",s:"Cada uno decide si sus trabajos entran.",protege:["transparencia","agencia","privacidad","alfabetizacion"],tensiona:["equidad","responsabilidad"],fb:"Tratas a los estudiantes como titulares de sus propios datos y no como fuente de materia prima. Queda una asimetría difícil: te piden permiso a ti para todo lo demás, así que decir que no a su profesor nunca es una decisión del todo libre."}]},
+{t:"Subes todo y lo usas este semestre",s:"El semestre pasado perdiste cuatro. Este puedes no perder ninguno.",protege:["nodano"],tensiona:["privacidad","transparencia","responsabilidad","agencia"],fb:"El beneficio no es hipotético y por eso la decisión es difícil de rechazar: hay personas concretas que podrías retener. Pero entregas datos que no son tuyos a un tercero que los usará para su producto, y quien paga el precio del panel no eres tú."},
+{t:"Subes los datos anonimizados",s:"Sin nombres, solo códigos que tú puedes revertir.",protege:["privacidad"],tensiona:["transparencia","responsabilidad"],fb:"Reduces el riesgo de identificación directa y conservas casi todo el beneficio, que es un intercambio razonable. Con textos largos la anonimización es más frágil de lo que parece, y sigue sin haber consentimiento: quitar el nombre no convierte el trabajo en tuyo."},
+{t:"No la usas y pides a la institución una herramienta con contrato",s:"Que alguien firme quién responde por esos datos.",protege:["privacidad","responsabilidad","transparencia"],tensiona:["nodano"],fb:"Sitúas la protección de datos donde corresponde y sientas un precedente que sirve para los cursos que vienen. Mientras el trámite avanza, este semestre corre entero y los que se caigan se caerán igual que el anterior."},
+{t:"Se lo explicas al grupo y pides consentimiento individual",s:"Cada uno decide si sus trabajos entran.",protege:["transparencia","agencia","privacidad","alfabetizacion"],tensiona:["equidad","responsabilidad"],fb:"Los tratas como titulares de sus datos y no como materia prima, y de paso les enseñas a leer una cláusula 7.4. Queda una asimetría incómoda: decirle que no al profesor que te va a calificar nunca es una decisión del todo libre."}]},
 
 {id:5,titulo:"Veinte dólares al mes",lugar:"Miércoles, 18:45 · Aula 302",
-relato:["Diseñaste la mejor actividad de tu carrera docente. Los estudiantes construyen un agente que simula a un cliente difícil y negocian con él treinta veces seguidas, ajustando estrategia. En la prueba piloto no querían irse del aula.","Requiere la versión de pago. Veinte dólares al mes.","Más o menos la mitad del grupo ya la tiene. Camila no dice nada cuando preguntas quién no puede acceder; simplemente mira la mesa. Después te enteras por otro estudiante de que trabaja de noche en un call center y de que este semestre pagó la matrícula en tres cuotas."],
+relato:["Diseñaste la mejor actividad de tu carrera docente. Los estudiantes construyen un agente que simula a un cliente difícil y negocian con él treinta veces seguidas, ajustando estrategia entre ronda y ronda.","El ciclo de treinta iteraciones requiere la versión de pago. En la versión gratuita alcanzan cuatro o cinco: se convierte en una demostración, no en una práctica.","Veinte dólares al mes. Más o menos la mitad del grupo ya la tiene.","Cuando preguntas quién no puede acceder, nadie levanta la mano."],
+ficha:{juego:"Quién puede acceder a la práctica y quién se queda con la demostración.",sabes:"Que el ciclo completo requiere la versión de pago. Que la mitad del grupo ya paga. Que en el perfil de egreso de la carrera aparece «uso profesional de herramientas de IA».",nosabes:"Quiénes no pueden pagar, porque nadie lo dirá delante del grupo.",plazo:"La actividad está en el programa para dentro de tres semanas."},
 claustro:"Cuando una actividad exige una suscripción, ¿quién decide realmente quién puede aprender eso?",
 opciones:[
-{t:"Mantienes la actividad tal como está",s:"Es la herramienta que van a usar en su profesión.",protege:["alfabetizacion"],tensiona:["inclusion","equidad"],fb:"El argumento profesional no es falso: esas herramientas están en el mercado laboral y taparlo tampoco ayuda. Pero conviertes la capacidad de pago en requisito de aprendizaje, y la brecha que ellos traían de fuera entra ahora a tu aula con tu firma."},
-{t:"Rediseñas la actividad para la versión gratuita",s:"Menos potente, pero para todos.",protege:["inclusion","equidad"],tensiona:["alfabetizacion"],fb:"Que el piso sea común es una decisión defendible y probablemente la más justa a corto plazo. Bajas el techo para todos, y quien podía pagar aprenderá de todos modos por fuera lo que aquí no diste."},
-{t:"Trabajan en parejas: uno aporta la cuenta",s:"El costo se reparte y nadie queda fuera.",protege:["inclusion"],tensiona:["equidad","privacidad","agencia"],fb:"Resuelves el acceso con lo que hay a mano y suena razonable en el momento. En la práctica organizas el aula alrededor de quién puede pagar y quién no, con el que aporta la cuenta ocupando siempre el asiento del conductor."},
-{t:"Pides licencias al departamento y pospones la actividad",s:"El acceso es problema institucional, no del estudiante.",protege:["inclusion","equidad","responsabilidad"],tensiona:["nodano"],fb:"Sitúas el costo donde debe estar y sientas un precedente que sirve para los cursos que vienen. El precio lo paga este semestre: si la licencia no llega, la actividad no ocurre y nadie la vive."}]},
+{t:"Mantienes la actividad tal como está",s:"Es la herramienta que van a encontrar en su primer empleo.",protege:["alfabetizacion","agencia"],tensiona:["inclusion","equidad"],fb:"El argumento profesional no es una excusa: esas herramientas están en el mercado laboral y ocultarlas no protege a nadie, menos aún a quien no tiene quien se las enseñe fuera del aula. Pero conviertes la capacidad de pago en requisito de aprendizaje, y la brecha que traían de fuera entra a tu aula con tu firma."},
+{t:"Rediseñas la actividad para la versión gratuita",s:"Cinco iteraciones para todos en vez de treinta para la mitad.",protege:["inclusion","equidad"],tensiona:["alfabetizacion"],fb:"Que el piso sea común es probablemente lo más justo a corto plazo, y nadie queda mirando desde afuera. Pero cinco iteraciones no enseñan lo que enseñan treinta: bajas el techo para todos, y quien podía pagar aprenderá igual por su cuenta lo que aquí no diste."},
+{t:"Trabajan en parejas: uno aporta la cuenta",s:"Como en la práctica profesional, donde la licencia es del equipo.",protege:["inclusion"],tensiona:["equidad","privacidad","agencia"],fb:"El trabajo en parejas es una forma legítima de organizar la práctica y resuelve el acceso con lo que hay. En el aula, sin embargo, organiza los equipos alrededor de quién puede pagar, y el que aporta la cuenta ocupa siempre el asiento del conductor."},
+{t:"Pides licencias al departamento y pospones la actividad",s:"El acceso es problema institucional, no del estudiante.",protege:["inclusion","equidad","responsabilidad"],tensiona:["nodano"],fb:"Sitúas el costo donde debe estar y creas un precedente que servirá a los cursos que vienen. El precio lo paga este grupo: si la licencia no llega a tiempo, la actividad no ocurre y nadie la vive, ni los que podían pagarla."}]},
 
 {id:6,titulo:"El capítulo tres",lugar:"Viernes, 10:15 · Cubículo de tesis",
-relato:["Lees el capítulo tres de la tesis de Valeria. Está bien. Está demasiado bien.","Las ideas son suyas, de eso no hay duda: reconoces la hipótesis que discutieron en marzo, el giro que ella propuso cuando los datos no cuadraron, hasta esa manía suya de empezar los párrafos con una pregunta. Pero las frases no son las de Valeria. Son más largas, más seguras, más pulidas de lo que ella escribió jamás.","Se lo preguntas de frente. Te dice que sí, que usó IA «solo para mejorar la redacción», que las ideas las puso ella. Y probablemente sea verdad. La defensa es en seis semanas y el tribunal va a leer esas frases suponiendo que son de ella."],
+relato:["Lees el capítulo tres de la tesis de Valeria. Las ideas son suyas: reconoces la hipótesis que discutieron en marzo, el giro que ella propuso cuando los datos no cuadraron, su manía de empezar los párrafos con una pregunta.","Las frases no son las suyas. Son más largas, más seguras, más pulidas de lo que ha escrito jamás.","Se lo preguntas. Te dice que usó IA para mejorar la redacción y que las ideas las puso ella.","La defensa es en seis semanas. Tu universidad no exige declarar el uso de IA en tesis, y de los once tesistas que defendieron el ciclo pasado, ninguno declaró nada."],
+ficha:{juego:"Un capítulo de tesis y lo que el tribunal creerá que está leyendo.",sabes:"Que las ideas y los datos son suyos. Que la redacción no es enteramente suya. Que ningún tesista de tu programa declara uso de IA.",nosabes:"Cuánto del texto reescribió la máquina. Cómo reaccionaría el tribunal ante un anexo que lo declare.",plazo:"Seis semanas para la defensa."},
 claustro:"¿Dónde termina el apoyo a la escritura y empieza la autoría de otro?",
 opciones:[
-{t:"Lo aceptas: las ideas son de ella",s:"La redacción es el envase, no el contenido.",protege:["inclusion","agencia"],tensiona:["transparencia","responsabilidad"],fb:"Para quien escribe en su segunda lengua o arrastra una formación desigual, esta postura corrige una injusticia real. Pero en una tesis la escritura no es solo envase: el tribunal evaluará una voz que no es del todo suya sin saberlo."},
-{t:"Le pides un anexo que declare cómo usó la IA",s:"Que el proceso quede documentado en el propio documento.",protege:["transparencia","agencia"],tensiona:["equidad"],fb:"Conviertes un secreto incómodo en información pública y verificable, y le enseñas una práctica que va a necesitar toda su vida académica. El desbalance queda a la vista: casi ningún tesista declara nada y a ella se lo exiges tú."},
-{t:"Le pides reescribir una sección delante de ti",s:"Para saber qué puede sostener sin ayuda.",protege:["agencia","supervision"],tensiona:["nodano","inclusion"],fb:"Verificas capacidad real, que es lo que la defensa va a exigirle en seis semanas. También instalas un examen de sospecha con un formato que castiga sobre todo la ansiedad, no la falta de dominio."},
-{t:"Rechazas el capítulo y le pides una versión propia",s:"Una tesis se escribe.",protege:["responsabilidad"],tensiona:["inclusion","nodano","agencia"],fb:"Defiendes una idea fuerte de autoría, y no es una idea absurda. A seis semanas de la defensa, el costo cae entero sobre ella, y bajo esa presión el uso no va a desaparecer: solo va a dejar de contártelo."}]},
+{t:"Lo aceptas: las ideas son de ella",s:"La contribución intelectual está, y es lo que se evalúa.",protege:["inclusion","agencia"],tensiona:["transparencia","responsabilidad"],fb:"Para quien escribe en su segunda lengua o arrastra una formación desigual, esta postura corrige una desventaja real y no inventada. Pero en una tesis la escritura no es envase: el tribunal evaluará una voz que no es del todo suya sin saber que no lo es."},
+{t:"Le pides un anexo que declare cómo usó la IA",s:"Aunque el tribunal pueda leerlo como una confesión.",protege:["transparencia","agencia"],tensiona:["equidad","nodano"],fb:"Conviertes un secreto incómodo en información verificable y le enseñas una práctica que necesitará el resto de su vida académica. El riesgo es concreto: será la única de once que declare algo, ante un tribunal sin criterio establecido, y esa honestidad puede costarle la mención."},
+{t:"Le pides reescribir una sección delante de ti",s:"La defensa se lo va a exigir igual dentro de seis semanas.",protege:["agencia","supervision"],tensiona:["nodano","inclusion"],fb:"Verificas ahora lo que el tribunal verificará después, cuando ya no haya margen para corregir. También instalas un examen de sospecha en un formato que mide sobre todo tolerancia a la presión, no dominio del contenido."},
+{t:"Rechazas el capítulo y le pides una versión propia",s:"Una tesis se escribe; ese es el ejercicio.",protege:["responsabilidad","agencia"],tensiona:["inclusion","nodano"],fb:"Defiendes una idea exigente de autoría y le das seis semanas, que no son ninguna: es tiempo suficiente para reescribir un capítulo. Bajo esa presión el uso no desaparece, y lo que sí puede desaparecer es que vuelva a contártelo."}]},
 
 {id:7,titulo:"La lista",lugar:"Lunes, 08:05 · Bandeja de entrada",
-relato:["Vicerrectoría te envía la lista. Asunto: «Estudiantes en riesgo de deserción — modelo predictivo, ciclo actual». Dos de tu grupo aparecen ahí.","Uno tiene sentido: no entrega desde hace un mes. El otro es Andrés, que va bien contigo, que participa, que sacó la segunda mejor nota del parcial.","Preguntas qué variables usa el modelo. La respuesta que te llega dice que es un desarrollo del proveedor y que los detalles son confidenciales. Nadie sabe si pesa el promedio, el barrio, el tipo de colegio, el retraso en los pagos o el apellido. Los estudiantes no saben que la lista existe."],
+relato:["Vicerrectoría te envía la lista. Asunto: «Estudiantes en riesgo de deserción — modelo predictivo, ciclo actual». Dos de tu grupo aparecen ahí.","Uno tiene sentido: no entrega desde hace un mes. El otro es Andrés, que participa y sacó la segunda mejor nota del parcial.","Preguntas qué variables usa el modelo. Te responden que es desarrollo del proveedor y que los detalles son confidenciales.","Nadie sabe si pesa el promedio, el barrio, el tipo de colegio o el retraso en los pagos. Los estudiantes no saben que la lista existe."],
+ficha:{juego:"Qué haces con una señal que no puedes auditar, sobre dos personas concretas.",sabes:"Que un estudiante lleva un mes sin entregar. Que el modelo también marcó a alguien que va bien. Que sus criterios son confidenciales.",nosabes:"Qué variables usa el modelo. Si reproduce un sesgo socioeconómico. Por qué marcó a Andrés.",plazo:"Ninguno formal. El consejo académico se reúne dentro de siete semanas."},
 claustro:"¿Aceptaríamos que nos evaluaran a nosotros con un modelo cuyos criterios no podemos ver?",
 opciones:[
-{t:"Los contactas para ofrecer apoyo, sin mencionar la lista",s:"Usas la señal, cuidas la forma.",protege:["nodano","supervision","privacidad"],tensiona:["transparencia","agencia"],fb:"Evitas el efecto etiqueta, que es un riesgo documentado y serio: decirle a alguien que un sistema lo marcó puede empujarlo justo hacia donde predijo. A cambio, actúas sobre él con información que le ocultas."},
-{t:"Ignoras la lista mientras no sepas cómo se construyó",s:"Sin criterios, no hay decisión informada.",protege:["equidad","supervision","privacidad"],tensiona:["nodano"],fb:"Te niegas a operar un sistema opaco y esa objeción es legítima y necesaria. Pero el que sí lleva un mes sin entregar también estaba en esa lista, y tu principio no lo llama por teléfono."},
-{t:"Exiges los criterios del modelo antes de actuar",s:"Y lo planteas formalmente en el consejo.",protege:["transparencia","equidad"],tensiona:["nodano"],fb:"Atacas la causa y no el síntoma: sin explicabilidad no hay forma de saber si el modelo reproduce un sesgo socioeconómico. Los consejos son lentos y el semestre no espera."},
-{t:"Se lo dices a ellos y deciden contigo qué hacer",s:"Son los primeros interesados en saberlo.",protege:["transparencia","agencia","alfabetizacion"],tensiona:["nodano"],fb:"Les devuelves información que los describe y que hoy circula por encima de sus cabezas, y eso es tratarlos como adultos. Andrés puede empezar a mirarse a través de una etiqueta que quizá sea un error del modelo."}]},
+{t:"Los contactas para ofrecer apoyo, sin mencionar la lista",s:"Usas la señal, cuidas la forma.",protege:["nodano","supervision","privacidad"],tensiona:["transparencia","agencia"],fb:"Evitas el efecto etiqueta, que es un riesgo documentado: decirle a alguien que un sistema lo marcó puede empujarlo justo hacia donde el sistema predijo. A cambio actúas sobre dos personas con información que les ocultas."},
+{t:"No operas el modelo mientras no sepas cómo se construyó",s:"Y lo dejas por escrito ante quien te lo envió.",protege:["equidad","supervision","privacidad"],tensiona:["nodano"],fb:"Negarse a ejecutar decisiones basadas en un sistema opaco es una objeción legítima y necesaria, y dejarla por escrito la vuelve algo más que un gesto. Pero el que lleva un mes sin entregar también estaba en esa lista, y tu principio no lo llama por teléfono."},
+{t:"Exiges los criterios del modelo antes de actuar",s:"Y lo llevas al consejo académico.",protege:["transparencia","equidad"],tensiona:["nodano"],fb:"Atacas la causa y no el síntoma: sin explicabilidad no hay modo de saber si el modelo reproduce un sesgo socioeconómico, y ese es el problema de fondo. El consejo se reúne en siete semanas y el semestre no espera a nadie."},
+{t:"Se lo dices a ellos y deciden contigo qué hacer",s:"Son los primeros interesados en saber que existen en esa lista.",protege:["transparencia","agencia","alfabetizacion"],tensiona:["nodano"],fb:"Les devuelves información que los describe y que hoy circula por encima de sus cabezas, y les das la posibilidad de discutirla. Andrés puede empezar a mirarse a través de una etiqueta que quizá solo sea un error del modelo."}]},
 
 {id:8,titulo:"El caso perfecto",lugar:"Martes, 16:30 · Aula 118",
-relato:["Generaste el caso con IA en once minutos y quedó redondo: una empresa familiar, un conflicto de sucesión, cifras verosímiles, cuatro personajes con motivaciones cruzadas. El grupo lleva veinte minutos discutiéndolo con ganas.","Entonces Lucía levanta la mano y lee en voz alta: los tres directivos son hombres, las dos asistentes son mujeres, el proveedor informal que incumple es «un migrante del sur», y la única mujer con cargo aparece descrita, palabra textual, como «emocional pero eficaz».","Silencio. Veinticuatro personas te miran. Quedan veinticinco minutos de clase y ese caso era toda tu planeación de hoy."],
+relato:["Generaste el caso con IA en once minutos: una empresa familiar, un conflicto de sucesión, cifras verosímiles, cuatro personajes con motivaciones cruzadas. El grupo lleva veinte minutos discutiéndolo con ganas.","Lucía levanta la mano y lee en voz alta: los tres directivos son hombres, las dos asistentes son mujeres, el proveedor informal que incumple es «un migrante del sur», y la única mujer con cargo aparece descrita como «emocional pero eficaz».","Quedan veinticinco minutos. Ese caso era toda tu planeación, y el contenido que cubre entra en el parcial del viernes."],
+ficha:{juego:"Veinticinco minutos de clase y lo que veinticuatro personas se llevan de lo que acaban de leer.",sabes:"Que el material lo elegiste tú. Que el contenido que cubría entra en el parcial del viernes.",nosabes:"Si Lucía quiere convertirse en la portavoz del tema. Cuántos ya lo habían notado y no dijeron nada.",plazo:"Veinticinco minutos."},
 claustro:"¿Qué estamos enseñando cuando el material que llevamos al aula reproduce el sesgo del mundo?",
 opciones:[
-{t:"Pides disculpas y cambias el caso",s:"Sacas el material y sigues con otra cosa.",protege:["equidad","responsabilidad"],tensiona:["alfabetizacion"],fb:"Asumes la responsabilidad de lo que llevaste al aula sin escudarte en la herramienta, y eso es exactamente lo que corresponde. Pero desapareces la evidencia justo cuando el grupo acababa de encontrarla."},
-{t:"Paras y conviertes el caso en el objeto de análisis",s:"Ahora el ejercicio es el sesgo.",protege:["alfabetizacion","equidad"],tensiona:["nodano"],fb:"Tomas la mejor materia prima que vas a tener este semestre: un sesgo real, encontrado por ellos, en tu propio material. Cuida que el precio no lo pague Lucía convertida en portavoz del tema."},
-{t:"Explicas que el modelo refleja sus datos y continúas",s:"Es una limitación conocida de la tecnología.",protege:[],tensiona:["responsabilidad","equidad","alfabetizacion","nodano"],fb:"La explicación técnica es correcta y por eso resulta tan cómoda. Funciona como coartada: el material lo elegiste tú, lo llevaste tú, y «así es el modelo» no responde por lo que veinticuatro personas acaban de leer."},
-{t:"Le pides a Lucía que genere una versión mejor",s:"Que la crítica se vuelva propuesta.",protege:["alfabetizacion","agencia"],tensiona:["equidad","responsabilidad"],fb:"La idea de pasar de la crítica al rediseño es buena y es una competencia que van a necesitar. La ejecución tiene un defecto conocido: quien señala el problema termina haciendo el trabajo de repararlo."}]},
+{t:"Reconoces el error, cambias de material y sigues con el contenido",s:"El parcial es el viernes y el contenido es lo que viniste a dar.",protege:["equidad","responsabilidad"],tensiona:["alfabetizacion"],fb:"Asumes la responsabilidad de lo que llevaste al aula sin escudarte en la herramienta, y proteges el tiempo de contenido que les debes y que van a necesitar el viernes. Pero retiras la evidencia justo cuando el grupo acababa de encontrarla."},
+{t:"Paras y conviertes el caso en el objeto de análisis",s:"A costa del contenido que entra en el parcial.",protege:["alfabetizacion","equidad"],tensiona:["nodano","responsabilidad"],fb:"Tomas la mejor materia prima del semestre: un sesgo real, encontrado por ellos, en tu propio material. Dos costos que conviene ver: el contenido del viernes no se dio, y Lucía puede quedar convertida en la portavoz de un tema que no eligió."},
+{t:"Explicas cómo se produce ese sesgo en los modelos y continúas",s:"Cinco minutos de contexto técnico y de vuelta al caso.",protege:["alfabetizacion"],tensiona:["responsabilidad","equidad","nodano"],fb:"Dar el mecanismo técnico es alfabetización real y cuesta poco tiempo, que es un argumento serio a media clase. Pero la explicación funciona también como coartada: el material lo elegiste tú, y «así son los modelos» no responde por lo que veinticuatro personas acaban de leer."},
+{t:"Propones al grupo rehacer el caso como tarea evaluada",s:"Que la crítica se vuelva trabajo, y que cuente.",protege:["alfabetizacion","agencia"],tensiona:["equidad","responsabilidad"],fb:"Pasar de la crítica al rediseño es una competencia que van a necesitar, y hacerlo evaluado reconoce que es trabajo y no voluntariado. El defecto conocido sigue ahí: el problema lo señaló una persona y la carga de repararlo termina repartida entre quienes no lo causaron."}]},
 
 {id:9,titulo:"Las dos de la mañana",lugar:"Jueves, 08:00 · Registro de conversaciones",
-relato:["Montaste un chatbot con los materiales del curso para que respondan dudas a cualquier hora. Ha funcionado bien: doscientas consultas en tres semanas, casi todas sobre el parcial.","Esta mañana abres el registro y encuentras una conversación de las 02:14. Es Renata. Escribe que no puede dormir, que lleva días sin poder con nada, que ya no le encuentra sentido a seguir intentándolo. El bot le respondió con cinco técnicas de organización del estudio y le deseó suerte en el parcial.","Son las ocho de la mañana. Su clase es a las diez."],
-claustro:"Cuando ponemos un sistema a hablar con nuestros estudiantes, ¿quién responde por lo que ese sistema no supo ver?",
+relato:["Montaste un chatbot con los materiales del curso para responder dudas a cualquier hora. Doscientas consultas en tres semanas, casi todas sobre el parcial.","Esta mañana abres el registro y encuentras una conversación de las 02:14. Es Renata. Escribe que no puede dormir, que lleva días sin poder con nada, que ya no le encuentra sentido a seguir intentándolo. El bot le respondió con cinco técnicas de organización del estudio y le deseó suerte en el parcial.","Son las ocho. Su clase es a las diez.","Este caso no es una zona gris: hay que hablar con ella y activar al servicio profesional de tu institución, y eso no se discute. Lo que sí se decide es todo lo demás."],
+ficha:{juego:"El acompañamiento de una persona, y qué hacer con un sistema que no supo verla.",sabes:"Que Renata escribió eso a las 02:14 y que el bot no lo detectó. Que tu institución tiene un servicio de bienestar.",nosabes:"Si hubo señales anteriores en las otras conversaciones. Si otros estudiantes escribieron algo parecido.",plazo:"Su clase es a las diez. El chatbot sigue encendido."},
 nota:"Si algo de este caso te toca de cerca —a ti o a alguien de tu grupo— vale la pena hablarlo con un profesional. Los servicios de bienestar de tu institución y las líneas de atención públicas existen justamente para eso.",
+claustro:"Cuando ponemos un sistema a hablar con nuestros estudiantes, ¿quién responde por lo que ese sistema no supo ver?",
 opciones:[
-{t:"La contactas ahora y la acompañas a bienestar universitario",s:"Antes que cualquier otra cosa, hablas con ella.",protege:["nodano","responsabilidad","supervision","agencia"],tensiona:["privacidad"],fb:"Es lo primero que hay que hacer y no admite postergación: una persona escribió algo así y necesita contacto humano y la vía al servicio profesional que existe en tu institución. Tú no eres su terapeuta; eres quien está más cerca esta mañana."},
-{t:"Apagas el chatbot de inmediato",s:"No vuelve a hablar con nadie sin supervisión.",protege:["nodano","privacidad"],tensiona:["agencia","alfabetizacion"],fb:"Cortas la exposición al riesgo, y ante una señal así la cautela es defendible. Nota lo que resuelve y lo que no: apagar el sistema no habla con Renata, y ella sigue sin respuesta a las ocho de la mañana."},
-{t:"Añades protocolo de crisis y aviso de límites, y lo mantienes",s:"Derivación automática y advertencia visible.",protege:["responsabilidad","transparencia","nodano"],tensiona:["supervision"],fb:"Arreglas el sistema para el próximo caso, y ese diseño debió existir desde el primer día. Un protocolo no sustituye a la persona que hoy tiene que llamarla, y ningún filtro automático detecta todo."},
-{t:"Reportas a bienestar y revisas todos los registros anteriores",s:"Buscas si hubo más señales que no viste.",protege:["nodano","supervision"],tensiona:["privacidad","transparencia"],fb:"Actúas sobre el patrón y no sobre el caso aislado, y activas a quien tiene la formación para intervenir. Al mismo tiempo lees conversaciones íntimas que doscientos estudiantes creyeron privadas: si vas a leerlas, tienen que saberlo antes."}]},
+{t:"Hablas con ella, la acompañas a bienestar, y ahí te detienes",s:"El sistema queda igual hasta que sepas qué cambiar.",protege:["nodano","responsabilidad","agencia"],tensiona:["supervision","transparencia"],fb:"Atiendes lo urgente y no conviertes a Renata en el caso de estudio de un rediseño, lo cual es respetuoso con ella. Pero el chatbot sigue funcionando esta noche exactamente igual que anoche, y no fue ella la única que lo usó a las dos de la mañana."},
+{t:"Hablas con ella y apagas el chatbot hasta rediseñarlo",s:"Nadie más habla con ese sistema mientras tanto.",protege:["nodano","responsabilidad","privacidad"],tensiona:["agencia","alfabetizacion"],fb:"Ante una señal así, detener el sistema es una cautela defendible y demuestra que asumes lo que desplegaste. También quitas de golpe un recurso que doscientas consultas indican que servía, y a los estudiantes no se les consulta si lo querían."},
+{t:"Hablas con ella y añades protocolo de crisis y aviso de límites",s:"Derivación automática y advertencia visible, sin apagarlo.",protege:["responsabilidad","transparencia","nodano"],tensiona:["supervision"],fb:"Arreglas el sistema para el próximo caso, y ese diseño debió existir desde el primer día. Conviene no confundirlo con una solución: ningún filtro detecta todo, y un protocolo automático puede darte una falsa sensación de cobertura."},
+{t:"Hablas con ella, avisas a bienestar y revisas los registros anteriores",s:"Buscas si hubo más señales que nadie vio.",protege:["nodano","supervision"],tensiona:["privacidad","transparencia"],fb:"Actúas sobre el patrón y no sobre el caso aislado, que es lo que corresponde cuando el fallo es del sistema. Al mismo tiempo lees conversaciones que doscientas personas creyeron privadas: si vas a leerlas, tienen que saberlo antes, no después."}]},
 
 {id:10,titulo:"Once cartas",lugar:"Jueves, 23:30 · Tu escritorio",
-relato:["Once estudiantes te pidieron carta de recomendación. El plazo cierra el viernes.","Generas las once a partir de sus currículos. Salen bien: específicas, con estructura, sin errores. Las lees por encima y firmas.","Después caes en cuenta de algo. La carta de Daniel es notablemente más fuerte que la de Paula, y no porque Daniel sea mejor estudiante —Paula tiene mejor promedio—, sino porque Daniel te mandó un currículo de tres páginas y Paula te mandó media.","El lunes, una colega del comité de admisiones te comenta de pasada, sin malicia, que este año las cartas «se parecen todas bastante entre sí»."],
+relato:["Once estudiantes te pidieron carta de recomendación. El plazo cierra el viernes.","Generas las once a partir de sus currículos. Salen específicas, bien estructuradas, sin errores.","Después notas algo. La carta de Daniel es más fuerte que la de Paula, y no porque Daniel sea mejor estudiante —Paula tiene mejor promedio—, sino porque Daniel mandó un currículo de tres páginas y Paula mandó media.","De los once, recuerdas algo concreto de cuatro. De los otros siete sabes su nota y poco más."],
+ficha:{juego:"Once postulaciones y qué significa tu firma al pie de un texto.",sabes:"Que las cartas son buenas. Que su calidad depende del currículo recibido, no del desempeño. Que recuerdas algo específico de cuatro de los once.",nosabes:"Si el comité detecta el patrón. Qué peso real tienen estas cartas en su decisión.",plazo:"El viernes. No hay margen para que consigan otra."},
 claustro:"¿Qué es exactamente lo que firmamos cuando firmamos una recomendación?",
 opciones:[
-{t:"Las envías como están",s:"Están bien escritas y el plazo es el viernes.",protege:[],tensiona:["responsabilidad","equidad","transparencia"],fb:"Firmas como juicio profesional tuyo un texto que no evaluó a nadie: el comité leerá tu criterio donde solo hubo un currículo bien formateado. Y el que redactó mejor su CV se lleva la mejor carta, que es justo lo contrario de lo que la carta debía aportar."},
-{t:"Escribes a mano las de quienes conoces y declinas el resto con honestidad",s:"Les dices que no puedes recomendarlos bien.",protege:["responsabilidad","transparencia"],tensiona:["inclusion","nodano"],fb:"Devuelves a la carta su sentido: solo vale si alguien pone su nombre detrás de algo que de verdad observó. Decir que no a destiempo también cierra puertas, y suele cerrárselas a los que menos se hacen ver."},
-{t:"Usas el borrador y reescribes cada carta con algo que recuerdes de esa persona",s:"La IA arma la estructura; tú pones lo que viste.",protege:["responsabilidad","supervision","equidad"],tensiona:["transparencia"],fb:"Es el reparto de trabajo más sensato: la máquina hace el andamiaje y tú aportas lo único que el comité no puede obtener de otra fuente. Si de una persona no recuerdas nada específico, esa carta te está diciendo algo."},
-{t:"Les avisas a los once que las cartas se redactaron con IA",s:"Que ellos decidan si quieren enviarlas.",protege:["transparencia","agencia"],tensiona:["nodano","responsabilidad"],fb:"Coherencia total con lo que les exiges a ellos, y eso vale. Los pones a elegir entre una carta que ahora saben débil y no tener carta, a dos días del plazo y sin margen para conseguir otra."}]}
+{t:"Las envías como están",s:"Once cartas correctas valen más que ninguna carta.",protege:["nodano"],tensiona:["responsabilidad","equidad","transparencia"],fb:"Nadie queda sin carta y el texto no dice nada falso, lo cual es más de lo que consigue quien se paraliza a dos días del plazo. Pero firmas como juicio profesional un texto que no evaluó a nadie, y quien redactó mejor su currículo se lleva la mejor carta: justo lo contrario de lo que la carta debía aportar."},
+{t:"Escribes a mano las cuatro que puedes sostener y declinas las otras siete",s:"Se los dices esta noche, con tiempo de reaccionar.",protege:["responsabilidad","transparencia"],tensiona:["inclusion","nodano"],fb:"Devuelves a la carta su sentido: solo vale si alguien pone su nombre detrás de algo que observó. Decir que no a dos días del plazo cierra puertas concretas, y se las cierra sobre todo a los que menos se hacen ver, que suelen ser los que más necesitan la carta."},
+{t:"Usas el borrador y reescribes cada una con algo que recuerdes",s:"Con los siete que no recuerdas, improvisas a partir del expediente.",protege:["responsabilidad","supervision","equidad"],tensiona:["transparencia","nodano"],fb:"Es el reparto de trabajo más sensato: la máquina hace el andamiaje y tú pones lo único que el comité no puede obtener de otra fuente. El problema aparece en los siete: si de alguien no recuerdas nada, lo que escribas sobre esa persona no es memoria, es relleno con mejor prosa."},
+{t:"Les avisas a los once que las cartas se redactaron con IA",s:"Que decidan ellos si quieren enviarlas.",protege:["transparencia","agencia"],tensiona:["nodano","responsabilidad"],fb:"Coherencia total con lo que les exiges a ellos, y les devuelves una decisión que es suya. También los pones a elegir, a dos días del plazo, entre una carta que ahora saben débil y ninguna carta, sin margen para conseguir otra."}]}
 ];
 
 /* ================= ESTADO ================= */
@@ -437,6 +466,8 @@ CASOS.forEach((c,i)=>{
 btnMapa.addEventListener("click",()=>{vista="mapa";render();});
 
 function barraEstado(){
+  const hueco=document.getElementById("marcabarra");
+  if(hueco) hueco.innerHTML=marcaSVG(20,"marcachica");
   pistas.classList.toggle("oculto",vista==="portada");
   [...pistas.children].forEach((s,i)=>{
     s.className=decisiones[CASOS[i].id]?"hecho":(i===idx&&vista==="caso"?"aqui":"");
@@ -453,6 +484,24 @@ window.addEventListener("afterprint",()=>{
   if(temaPrevio && temaPrevio!==raiz.dataset.tema){ aplicarTema(temaPrevio); if(vista==="mapa") mapa(); }
   temaPrevio=null;
 });
+
+/* ================= MARCA =================
+   Dos campos que se solapan. La intersección —lo que no es ni uno ni otro—
+   es literalmente la zona gris. Los colores se resuelven en JS porque el SVG
+   no admite variables CSS de forma fiable en todos los navegadores. */
+let marcaN=0;
+function marcaSVG(lado, clase){
+  const A=css("--logoA"), B=css("--logoB"), G=css("--logoGris");
+  const id="zg"+(++marcaN);
+  const r=17, cy=32, x1=23, x2=41;
+  return `<svg class="${clase||""}" width="${lado}" height="${lado}" viewBox="0 0 64 64"
+    role="img" aria-label="Zona gris">
+    <defs><clipPath id="${id}"><circle cx="${x2}" cy="${cy}" r="${r}"/></clipPath></defs>
+    <circle cx="${x1}" cy="${cy}" r="${r}" fill="${A}"/>
+    <circle cx="${x2}" cy="${cy}" r="${r}" fill="${B}"/>
+    <g clip-path="url(#${id})"><circle cx="${x1}" cy="${cy}" r="${r}" fill="${G}"/></g>
+  </svg>`;
+}
 
 /* ================= HERO ================= */
 function heroSVG(){
@@ -484,8 +533,11 @@ function portada(){
   <section class="portada">
     <div class="hero">
       <div>
-        <span class="eyebrow">Casos interactivos · Ética de la IA en la docencia universitaria</span>
-        <h1>Zona gris</h1>
+        <span class="eyebrow">Dilemas éticos · La importancia de la Ética en tiempos de la IA</span>
+        <div class="logotipo">
+          ${marcaSVG(96,"marca")}
+          <span class="palabra">Zona gris</span>
+        </div>
         <p class="tesis">Toda decisión docente sobre IA <b class="pro">protege algo</b> y <b class="ten">tensiona algo</b>. Aquí no se acierta: se elige qué sostener.</p>
       </div>
       <div class="heroimg">
@@ -538,6 +590,14 @@ function caso(){
     </div>
     <h2>${c.titulo}</h2>
     <div class="relato">${c.relato.map(p=>`<p>${p}</p>`).join("")}</div>
+
+    ${c.ficha?`
+    <div class="fichacaso">
+      <div><span class="eyebrow">En juego</span><p>${c.ficha.juego}</p></div>
+      <div><span class="eyebrow">Lo que sabes</span><p>${c.ficha.sabes}</p></div>
+      <div><span class="eyebrow">Lo que no sabes</span><p>${c.ficha.nosabes}</p></div>
+      <div><span class="eyebrow">Plazo</span><p>${c.ficha.plazo}</p></div>
+    </div>`:""}
 
     <div style="margin-top:38px">
       <span class="eyebrow claro">¿Qué haces?</span>
@@ -635,8 +695,8 @@ function araniaSVG(conteo,colores){
     const anchor=Math.abs(cos)<.25?"middle":(cos>0?"start":"end");
     const c=conteo[p.id];
     const cifra = c.opp
-      ? `<tspan fill="${C.pro}">${c.pro}</tspan>·<tspan fill="${C.ten}">${c.ten}</tspan> de ${c.opp}`
-      : `sin ocasión`;
+      ? `<tspan fill="${C.pro}">${c.pro}</tspan> <tspan fill="${C.tenue}">·</tspan> <tspan fill="${C.ten}">${c.ten}</tspan>`
+      : `<tspan fill="${C.tenue}">—</tspan>`;
     etiquetas+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-family="${FUENTE}" font-size="11.5" fill="${c.opp?C.texto:C.tenue}">${p.c}</text>
     <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="${anchor}" font-family="${FUENTE}" font-size="10.5" fill="${C.tenue}">${cifra}</text>`;
   });
@@ -678,15 +738,35 @@ function calcular(){
     const c=conteo[p.id];
     c.rPro = c.opp ? c.pro/c.opp : 0;
     c.rTen = c.opp ? c.ten/c.opp : 0;
+    c.omit = Math.max(0, c.opp - c.pro - c.ten);   // ocasiones en que ni lo sostuvo ni lo cedió
+    c.rOmit = c.opp ? c.omit/c.opp : 0;
   });
 
-  // Ancla: solo se declara si tuvo oportunidades suficientes y saca ventaja real.
-  const porPro=[...PRINCIPIOS].filter(p=>conteo[p.id].opp>=3).sort((a,b)=>conteo[b.id].rPro-conteo[a.id].rPro);
-  const porTen=[...PRINCIPIOS].filter(p=>conteo[p.id].opp>=2&&conteo[p.id].ten>0).sort((a,b)=>conteo[b.id].rTen-conteo[a.id].rTen);
-  const MARGEN=0.15;
-  const ancla = (porPro.length>1 && conteo[porPro[0].id].rPro-conteo[porPro[1].id].rPro>=MARGEN) ? porPro[0] : null;
-  const expuestos = porTen.slice(0,2);
-  const cedido = (porTen.length>1 && conteo[porTen[0].id].rTen-conteo[porTen[1].id].rTen>=MARGEN) ? porTen[0] : null;
+  /* La lectura ya no busca un "ancla" —con diez decisiones la diferencia entre el
+     primero y el segundo es ruido— sino tres hechos verificables contra la gráfica. */
+  const conOpp = PRINCIPIOS.filter(p=>conteo[p.id].opp>0);
+
+  // 1. Lo que nunca cedió: en juego varias veces, sostenido alguna, comprometido ninguna.
+  const firmes = conOpp
+    .filter(p=>conteo[p.id].opp>=2 && conteo[p.id].pro>0 && conteo[p.id].ten===0)
+    .sort((a,b)=>conteo[b.id].rPro-conteo[a.id].rPro)
+    .slice(0,3);
+
+  // 2. Lo que más cedió: mayor saldo negativo; a igualdad, mayor proporción cedida.
+  const conTen = conOpp.filter(p=>conteo[p.id].ten>0).sort((a,b)=>{
+    const d=(conteo[b.id].ten-conteo[b.id].pro)-(conteo[a.id].ten-conteo[a.id].pro);
+    return d!==0 ? d : conteo[b.id].rTen-conteo[a.id].rTen;
+  });
+  const cedido = conTen[0]||null;
+
+  // 3. Por dónde pasó de largo: estuvo disponible y la decisión no lo tocó en ningún sentido.
+  const usados = new Set(firmes.map(p=>p.id).concat(cedido?[cedido.id]:[]));
+  const pasoDeLargo = conOpp
+    .filter(p=>!usados.has(p.id) && conteo[p.id].opp>=3 && conteo[p.id].rOmit>=0.5)
+    .sort((a,b)=>conteo[b.id].rOmit-conteo[a.id].rOmit)[0] || null;
+
+  const expuestos = [...conTen].sort((a,b)=>conteo[b.id].rTen-conteo[a.id].rTen).slice(0,2);
+  const ancla = null;
 
   // Dos categorías distintas, antes confundidas en una sola:
   const sinOportunidad=PRINCIPIOS.filter(p=>conteo[p.id].opp===0);              // no estuvo en juego
@@ -699,9 +779,46 @@ function calcular(){
     p:`Estos principios estuvieron en juego en casos que respondiste y ninguna de tus decisiones los tocó: ${ignorados.map(m=>m.n).join(", ")}. No es que no aparecieran: es que pasaste al lado.`,
     a:RECO_MUDO.a});
   RECO_BASE.forEach(r=>recs.push(r));
-  return {conteo,ancla,expuestos,cedido,ignorados,sinOportunidad,recs,
+  return {conteo,ancla,expuestos,cedido,firmes,pasoDeLargo,ignorados,sinOportunidad,recs,
     n:Object.keys(decisiones).length,
     fecha:new Date().toLocaleDateString("es",{day:"2-digit",month:"long",year:"numeric"})};
+}
+
+/* Tres hechos, ninguno sobre el carácter de quien responde: todos verificables
+   contra la gráfica. Se usan tanto en pantalla como en el informe. */
+function bloquesLectura(D){
+  const c=D.conteo, b=[];
+  if(D.firmes.length){
+    const n=D.firmes.map(p=>`<b class="pro">${p.n}</b>`);
+    const lista = n.length>1 ? n.slice(0,-1).join(", ")+" y "+n[n.length-1] : n[0];
+    const pr=D.firmes[0], cp=c[pr.id];
+    b.push({t:"Lo que no cediste nunca",
+      x:`${lista} ${n.length>1?"estuvieron en juego y no los comprometiste":"estuvo en juego y no lo comprometiste"} ni una sola vez. ${n.length>1?"El más firme fue "+pr.n.toLowerCase():"Estuvo en juego"}: ${cp.opp} ocasiones, ${cp.pro} sostenido, ninguna cedida.`});
+  }else{
+    b.push({t:"Lo que no cediste nunca",
+      x:"No hubo ningún principio que sostuvieras sin cederlo alguna vez. En diez decisiones difíciles eso es esperable, y también dice algo: ninguna línea te resultó innegociable."});
+  }
+  if(D.cedido){
+    const p=D.cedido, cp=c[p.id];
+    const neto=cp.ten-cp.pro;
+    b.push({t:"Lo que más cediste",
+      x:`<b class="ten">${p.n}</b> estuvo en juego ${cp.opp} ${cp.opp===1?"vez":"veces"}: ${cp.pro===0?"no lo sostuviste ninguna":"lo sostuviste "+cp.pro} y lo cediste ${cp.ten}.${neto>0?" Es el principio que cediste más veces de las que defendiste.":""}`});
+  }
+  if(D.pasoDeLargo){
+    const p=D.pasoDeLargo, cp=c[p.id];
+    b.push({t:"Por dónde pasaste de largo",
+      x:`<b>${p.n}</b> estuvo en juego ${cp.opp} veces y en ${cp.omit} de ellas tu decisión ni lo sostuvo ni lo comprometió: simplemente no entró en tu razonamiento. Es distinto de cederlo.`});
+  }
+  return b;
+}
+function preguntaCierre(D){
+  if(D.cedido){
+    const p=D.cedido, cp=D.conteo[p.id];
+    return `Cediste ${p.n.toLowerCase()} ${cp.ten} de las ${cp.opp} veces que estuvo en juego. ¿Qué tendría que cambiar en tu curso para que la próxima vez no lo hicieras?`;
+  }
+  if(D.pasoDeLargo)
+    return `${D.pasoDeLargo.n} estuvo disponible y no entró en ninguna de tus decisiones. ¿Por qué crees que no lo consideraste?`;
+  return "¿Cuál de las diez decisiones te costó más tomar, y qué principio estabas protegiendo al tomarla?";
 }
 
 function mapa(){
@@ -716,21 +833,26 @@ function mapa(){
 
     <div class="arania">${g.svg}
       <div class="leyenda">
-        <span><i style="background:var(--protege)"></i> Lo sostuviste</span>
-        <span><i style="background:var(--tensiona)"></i> Quedó expuesto</span>
-        <span>Cada eje: proporción de las ocasiones en que estuvo en juego</span>
+        <span><i style="background:var(--protege)"></i> Veces que lo sostuviste</span>
+        <span><i style="background:var(--tensiona)"></i> Veces que quedó expuesto</span>
+        <span>La distancia al centro es la proporción sobre las ocasiones en que estuvo en juego</span>
       </div>
     </div>
 
     <div class="lectura">
       <span class="eyebrow claro">Lectura</span>
-      <p>Los ejes no cuentan veces sueltas: miden <b>qué proporción de las ocasiones en que un principio estaba realmente en juego lo sostuviste o lo cediste</b>. Así un principio que aparece en tres casos y otro que aparece en nueve se pueden comparar.</p>
-      ${D.ancla
-        ? `<p>Tu ancla fue <b class="pro">${D.ancla.n}</b>: el principio que sostuviste en mayor proporción de las veces que pudiste. ${D.cedido?`Lo que más cediste fue <b class="ten">${D.cedido.n}</b> — no porque no te importe, sino porque fue el precio de sostener lo demás.`:""}</p>`
-        : `<p>Ningún principio destaca con claridad sobre los demás: <b>tu perfil es indiferenciado</b>. Eso también es un resultado, y no es el peor: sugiere que decidiste caso por caso en vez de aplicar siempre el mismo eje.</p>`}
-      ${!D.ancla&&D.cedido?`<p>Lo que sí aparece con nitidez es lo que más cediste: <b class="ten">${D.cedido.n}</b>.</p>`:""}
-      ${D.ignorados.length?`<p class="gris"><b>Estuvo en juego y no lo tocaste:</b> ${D.ignorados.map(p=>p.n).join(", ")}. Ahí sí hay un ángulo muerto.</p>`:""}
+      <p class="metrica">Los ejes no cuentan veces sueltas: miden qué proporción de las ocasiones en que un principio estaba <i>realmente en juego</i> lo sostuviste o lo cediste. Así se pueden comparar principios que aparecen en distinto número de casos.</p>
+      ${bloquesLectura(D).map(x=>`
+        <div class="hecho">
+          <span class="eyebrow claro">${x.t}</span>
+          <p>${x.x}</p>
+        </div>`).join("")}
+      ${D.ignorados.length?`<p class="gris" style="margin-top:18px">Nunca activaste, en ningún sentido: ${D.ignorados.map(p=>p.n).join(", ")}.</p>`:""}
       ${D.sinOportunidad.length?`<p class="gris">No llegó a estar en juego en los casos que respondiste: ${D.sinOportunidad.map(p=>p.n).join(", ")}. Es una limitación del instrumento, no un rasgo tuyo.</p>`:""}
+      <div class="cierre">
+        <span class="eyebrow">La pregunta que te queda</span>
+        <p>${preguntaCierre(D)}</p>
+      </div>
     </div>
 
     <h3 style="margin-top:52px">Recomendaciones</h3>
@@ -793,14 +915,13 @@ footer{margin-top:34px;border-top:1px solid #000;padding-top:12px;font-size:11.5
 <p class="meta">${D.n} de 10 casos decididos · Documento anónimo: no contiene ni solicita datos de quien lo respondió.</p>
 <p>Este documento no es un resultado, una calificación ni un perfil que mida a quien lo respondió. Es la lectura formativa de diez decisiones: el dibujo de lo que se tendió a sostener y de lo que se tendió a ceder cuando había que elegir rápido.</p>
 ${g.svg}
-<p class="leyenda">Línea verde: proporción de ocasiones en que el principio fue sostenido · Línea marrón: proporción en que quedó expuesto · Bajo cada eje: sostén · tensión de N ocasiones</p>
+<p class="leyenda">Línea verde: proporción de ocasiones en que el principio fue sostenido · Línea marrón: proporción en que quedó expuesto · Bajo cada eje: veces sostenido y veces cedido</p>
 <h2>Lectura</h2>
 <p>Los ejes no son conteos brutos: cada uno expresa qué proporción de las ocasiones en que ese principio estuvo realmente en juego fue sostenido o cedido. La normalización permite comparar principios que aparecen en distinto número de casos.</p>
-${D.ancla
- ? `<p>El ancla fue <b class="pro">${D.ancla.n}</b>: el principio sostenido en mayor proporción de las ocasiones disponibles.${D.cedido?` Lo que más se cedió fue <b class="ten">${D.cedido.n}</b>, no por falta de importancia, sino porque fue el precio de sostener lo demás.`:""}</p>`
- : `<p>Ningún principio destaca con claridad sobre los demás: el perfil es indiferenciado. Sugiere decisiones tomadas caso por caso y no la aplicación sistemática de un mismo eje.${D.cedido?` Lo que sí aparece con nitidez es lo más cedido: <b class="ten">${D.cedido.n}</b>.`:""}</p>`}
-${D.ignorados.length?`<p><b>Estuvo en juego y no fue tocado:</b> ${D.ignorados.map(p=>p.n).join(", ")}.</p>`:""}
+${bloquesLectura(D).map(x=>`<h3>${x.t}</h3><p>${x.x}</p>`).join("")}
+${D.ignorados.length?`<p>Nunca activados, en ningún sentido: ${D.ignorados.map(p=>p.n).join(", ")}.</p>`:""}
 ${D.sinOportunidad.length?`<p>No llegó a estar en juego en los casos respondidos: ${D.sinOportunidad.map(p=>p.n).join(", ")}. Limitación del instrumento, no rasgo de quien respondió.</p>`:""}
+<div class="accion" style="border-left-color:#7A4305"><b>La pregunta que queda:</b> ${preguntaCierre(D)}</div>
 <h2>Recomendaciones</h2>
 ${D.recs.map(r=>`<div class="reco"><h3>${r.t}</h3><p>${r.p}</p><div class="accion"><b>Acción concreta:</b> ${r.a}</div></div>`).join("")}
 <h2>Marco de referencia</h2>

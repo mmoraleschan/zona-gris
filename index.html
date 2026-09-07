@@ -3,11 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dilemas éticos sobre el uso de IA en la docencia</title>
-<meta name="description" content="Ejercicio de dilemas éticos sobre el uso de inteligencia artificial en la docencia universitaria, con retroalimentación formativa. Autor: Miguel Morales-Chan. Basado en los marcos de UNESCO y la Comisión Europea.">
-<meta name="author" content="Miguel Morales-Chan">
-<meta name="theme-color" content="#F3F1EA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B6B5D'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' fill='%23fff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<title>Dilemas Éticos en Docencia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -134,6 +130,9 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
 .chip[data-on="pro"]{color:var(--protege);border-color:var(--protege);background:var(--protegeF)}
 .chip[data-on="ten"]{color:var(--tensiona);border-color:var(--tensiona);background:var(--tensionaF)}
 .ayuda{font-size:14px;color:var(--tenue);line-height:1.55;margin:14px 0 0}
+.advertencia{margin:24px 0 0;padding:14px 16px;background:var(--tensionaF);
+  border-left:2px solid var(--tensiona);border-radius:0 3px 3px 0;font-size:14.5px;line-height:1.6;color:var(--texto2)}
+.advertencia b{color:var(--texto)}
 
 .retro{background:var(--tarjeta);border:1px solid var(--linea2);border-radius:3px;padding:24px 22px;
   margin-top:36px;box-shadow:var(--sombra)}
@@ -206,6 +205,16 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
 @media (max-width:420px){ .rejilla{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
 
+.alianza{margin-top:28px;padding:22px 24px;background:var(--alza);border:1px solid var(--linea2);
+  border-radius:3px;box-shadow:var(--sombra);display:flex;gap:20px;align-items:center}
+.alianza img{width:52px;height:52px;flex:none;border-radius:10px;display:block}
+.alianza .titulo{font-family:var(--display);font-weight:400;font-size:19px;color:var(--texto);
+  margin:3px 0 7px;letter-spacing:-.01em}
+.alianza p.desc{margin:0;font-size:14.5px;line-height:1.6;color:var(--texto2);max-width:60ch}
+.alianza p.desc a{font-weight:700}
+@media print{ .alianza{box-shadow:none;border-color:#999} .alianza img{display:none} }
+@media (max-width:480px){ .alianza{flex-direction:column;align-items:flex-start} }
+
 @media print{
   @page{margin:16mm}
   :root,:root[data-tema="oscuro"],:root[data-tema="claro"]{
@@ -247,16 +256,19 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
       <span class="marca-pie">Dilemas éticos sobre el uso de IA en la docencia</span>
       <p>Ejercicio de dilemas éticos sobre inteligencia artificial en la docencia universitaria, con retroalimentación formativa.</p>
       <p>Autoría y diseño instruccional: <b>Miguel Morales-Chan</b>.</p>
-      <div class="enlaces">
-        <a href="https://www.moraleschan.com/" target="_blank" rel="noopener">moraleschan.com</a>
-        <a href="https://www.linkedin.com/in/amoraleschan/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p>Recurso elaborado con <b>fines de investigación y académicos</b>. Se autoriza su uso en docencia y formación docente siempre que se reconozca la autoría. No está destinado a evaluación del desempeño docente ni a uso comercial.</p>
     </div>
     <div>
       <p><b>Cita sugerida</b></p>
       <p class="cita-sug">Morales-Chan, M. (2026). <i>Dilemas éticos sobre el uso de inteligencia artificial en la docencia</i> [Recurso educativo interactivo].</p>
       <p style="margin-top:14px">Marco de referencia: UNESCO (2021, 2023, 2024) y Comisión Europea (2022). Referencias completas en la portada.</p>
+    </div>
+  </div>
+  <div class="alianza">
+    <img src="data:image/png;base64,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" alt="Logo del Proyecto INTEGRITY AI" width="52" height="52">
+    <div>
+      <span class="eyebrow">Proyecto</span>
+      <p class="titulo">INTEGRITY AI</p>
+      <p class="desc">Este recurso fue elaborado en el marco del <a href="https://projectintegrityai.com/" target="_blank" rel="noopener">Proyecto INTEGRITY AI</a>, iniciativa dedicada a promover un uso ético e íntegro de la inteligencia artificial en la educación superior.</p>
     </div>
   </div>
 </footer>
@@ -583,6 +595,7 @@ function caso(){
       <span class="eyebrow">${c.lugar}</span>
     </div>
     <h2>${c.titulo}</h2>
+    ${c.nota?`<div class="advertencia"><b>Aviso de contenido.</b> ${c.nota}</div>`:""}
     <div class="relato">${c.relato.map(p=>`<p>${p}</p>`).join("")}</div>
 
     ${c.ficha?`
@@ -662,7 +675,6 @@ function retroHTML(c,d){
       <div><span class="eyebrow ten">Lo que queda expuesto</span><div style="margin-top:12px">${pastillas(d.tensiona,"t")}</div></div>
     </div>
     <p class="fb">${d.fb}</p>
-    ${c.nota?`<p class="nota">${c.nota}</p>`:""}
     <div class="claustro"><span class="eyebrow">Para llevar al claustro</span><p>${c.claustro}</p></div>
   </div>`;
 }
@@ -924,20 +936,15 @@ ${D.recs.map(r=>`<div class="reco"><h3>${r.t}</h3><p>${r.p}</p><div class="accio
 <b>Dilemas éticos sobre el uso de IA en la docencia</b> — Ejercicio con retroalimentación formativa.<br>
 Autoría y diseño instruccional: <b>Miguel Morales-Chan</b> — moraleschan.com · linkedin.com/in/amoraleschan<br>
 Recurso elaborado con fines de investigación y académicos. Se autoriza su uso en docencia y formación docente reconociendo la autoría. No está destinado a evaluación del desempeño docente ni a uso comercial.<br><br>
-Cita sugerida: Morales-Chan, M. (2026). <i>Dilemas éticos sobre el uso de inteligencia artificial en la docencia</i> [Recurso educativo interactivo].
+Cita sugerida: Morales-Chan, M. (2026). <i>Dilemas éticos sobre el uso de inteligencia artificial en la docencia</i> [Recurso educativo interactivo].<br><br>
+Elaborado en el marco del Proyecto INTEGRITY AI — projectintegrityai.com
 </footer>
 </body></html>`;
-  try{
-    const blob=new Blob([doc],{type:"text/html;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url; a.download="mapa-de-decisiones.html";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000);
-  }catch(e){
-    const w=window.open("","_blank");
-    if(w){ w.document.write(doc); w.document.close(); }
-    else alert("No se pudo generar el archivo en este visor. Abre la página en una pestaña del navegador e inténtalo de nuevo.");
+  const w=window.open("","_blank");
+  if(w){
+    w.document.write(doc); w.document.close();
+  }else{
+    alert("Tu navegador bloqueó la ventana emergente. Permítela para este sitio e inténtalo de nuevo.");
   }
 }
 

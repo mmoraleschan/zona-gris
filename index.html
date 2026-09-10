@@ -18,6 +18,7 @@
   --protegeF:rgba(11,107,93,.12); --tensionaF:rgba(140,78,6,.12);
   --sombra:0 1px 2px rgba(20,18,40,.07);
   --logoA:#00A38F; --logoB:#F0592B; --logoGris:#5E5E6E;
+  --oroMarca:#A78D57;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --cuerpo:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --util:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -43,18 +44,37 @@ b.pro,strong.pro{color:var(--protege)} b.ten,strong.ten{color:var(--tensiona)}
 .eyebrow.claro{color:var(--texto)} .eyebrow.pro{color:var(--protege)} .eyebrow.ten{color:var(--tensiona)}
 .soloimpresion{display:none}
 
-#barra{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--linea2);
-  display:flex;align-items:center;gap:12px;padding:11px 24px}
-#barra .marca{font-family:var(--util);font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-#pistas{display:flex;gap:4px;flex:1;min-width:60px}
+/* La barra es "marca fija": vive en tono oscuro con acento dorado
+   (los mismos tonos del sello de GES AI Lab) sin importar el tema
+   claro/oscuro del contenido, para que el logo —pensado para fondo
+   oscuro— se lea siempre igual. */
+#barra{
+  --oroSello:#A78D57; --oroSelloClaro:#D9C08B;
+  position:sticky;top:0;z-index:20;
+  background:rgba(13,13,24,.88);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);
+  border-bottom:1px solid rgba(167,141,87,.35);
+  box-shadow:0 8px 24px rgba(6,6,14,.16);
+  display:flex;align-items:center;gap:16px;padding:9px 24px}
+#barra .marca-grupo{display:flex;align-items:center;gap:12px;min-width:0;flex:none}
+#barra .logo{width:auto;display:block;flex:none}
+#barra .logo-galileo{height:28px}
+#barra .logo-gesai{height:20px}
+#barra .divisor-marca{width:1px;height:22px;background:rgba(167,141,87,.35);flex:none}
+#barra .marca{font-family:var(--util);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  white-space:nowrap;color:#8F8DAE;border-left:1px solid rgba(167,141,87,.35);padding-left:14px}
+#pistas{display:flex;gap:4px;flex:1;min-width:40px}
 #pistas.oculto{visibility:hidden}
-#pistas span{flex:1;height:4px;background:var(--linea2);cursor:pointer;border-radius:2px;transition:background .3s}
-#pistas span.hecho{background:var(--protege)}
-#pistas span.aqui{background:var(--texto)}
-.mini{background:transparent;border:1px solid var(--linea);border-radius:2px;font-family:var(--util);
-  font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;white-space:nowrap}
-#irMapa{display:none;border-color:var(--protege);color:var(--protege)}
+#pistas span{flex:1;height:4px;background:rgba(255,255,255,.14);cursor:pointer;border-radius:2px;transition:background .3s}
+#pistas span.hecho{background:var(--oroSello)}
+#pistas span.aqui{background:#F5F3EC}
+.mini{background:transparent;border:1px solid rgba(255,255,255,.24);color:#EDEBF5;border-radius:2px;
+  font-family:var(--util);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;
+  white-space:nowrap;transition:border-color .2s,background-color .2s}
+.mini:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.07)}
+#irMapa{display:none;border-color:var(--oroSelloClaro);color:var(--oroSelloClaro)}
 #irMapa.on{display:block}
+@media (max-width:600px){ #barra .marca{display:none} #barra .logo-galileo{height:22px} #barra .logo-gesai{height:16px} }
+@media (max-width:420px){ #barra .logo-gesai,#barra .divisor-marca{display:none} }
 
 /* ---------- portada ---------- */
 .portada{padding:52px 0 60px}
@@ -69,6 +89,11 @@ h1{font-family:var(--display);font-weight:300;font-size:clamp(2.1rem,6vw,3.5rem)
 .tesis{font-family:var(--display);font-weight:300;font-size:clamp(1.25rem,3.4vw,1.75rem);
   line-height:1.45;margin:26px 0 0;max-width:34ch}
 .tesis b{font-weight:400}
+.heroimg{position:relative}
+.heroimg::before{content:"";position:absolute;inset:-16%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle at 48% 44%, var(--protegeF), transparent 62%),
+             radial-gradient(circle at 58% 60%, var(--tensionaF), transparent 60%);
+  filter:blur(6px)}
 .heroimg svg{width:100%;height:auto;display:block}
 .heropie{font-family:var(--util);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
   color:var(--tenue);text-align:center;margin-top:10px;line-height:1.6}
@@ -85,8 +110,11 @@ h3{font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:-.
 .rejilla .d{font-size:13.5px;color:var(--tenue);line-height:1.5;margin-top:4px}
 .cta{font-family:var(--util);font-size:13px;letter-spacing:.12em;text-transform:uppercase;
   background:var(--texto);color:var(--fondo);border:1px solid var(--texto);border-radius:2px;
-  padding:16px 32px;margin-top:46px;box-shadow:var(--sombra)}
+  padding:16px 32px;margin-top:46px;box-shadow:var(--sombra);transition:transform .18s,box-shadow .18s,opacity .18s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,18,40,.16);opacity:.94}
+.cta:active{transform:translateY(0)}
 .cta.fantasma{background:transparent;color:var(--texto);border:1px solid var(--linea)}
+.cta.fantasma:hover{box-shadow:none;border-color:var(--tenue)}
 a{color:var(--protege);text-decoration:none;border-bottom:1px solid currentColor}
 a:hover{opacity:.7}
 .refs{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--linea)}
@@ -114,8 +142,9 @@ h2{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,7.5vw,3.4re
 @media (max-width:600px){.fichacaso{grid-template-columns:1fr;gap:16px;padding:18px}}
 .opciones{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .op{display:flex;gap:12px;text-align:left;background:var(--tarjeta);border:1px solid var(--linea2);
-  border-radius:3px;padding:16px 18px;transition:border-color .2s,opacity .25s;width:100%;box-shadow:var(--sombra)}
-.op:hover:not(:disabled){border-color:var(--tenue)}
+  border-radius:3px;padding:16px 18px;transition:border-color .18s,opacity .25s,transform .18s,box-shadow .18s;
+  width:100%;box-shadow:var(--sombra)}
+.op:hover:not(:disabled){border-color:var(--tenue);transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,18,40,.09)}
 .op .k{font-family:var(--util);font-size:12px;color:var(--tenue);padding-top:3px}
 .op .t{font-weight:700;font-size:16.5px;display:block;color:var(--texto)}
 .op .s{font-size:14.5px;color:var(--tenue);display:block;margin-top:3px;line-height:1.45}
@@ -205,15 +234,18 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
 @media (max-width:420px){ .rejilla{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
 
-.alianza{margin-top:28px;padding:22px 24px;background:var(--alza);border:1px solid var(--linea2);
-  border-radius:3px;box-shadow:var(--sombra);display:flex;gap:20px;align-items:center}
-.alianza img{width:52px;height:52px;flex:none;border-radius:10px;display:block}
-.alianza .titulo{font-family:var(--display);font-weight:400;font-size:19px;color:var(--texto);
-  margin:3px 0 7px;letter-spacing:-.01em}
+.alianza{margin-top:28px;padding:22px 24px;background:var(--tarjeta);border:1px solid var(--linea2);
+  border-left:3px solid var(--oroMarca);border-radius:3px;box-shadow:var(--sombra);
+  display:flex;gap:20px;align-items:center}
+.alianza img{width:52px;height:52px;flex:none;border-radius:10px;display:block;
+  box-shadow:0 0 0 1px var(--linea2)}
+.alianza .eyebrow{color:var(--oroMarca)}
+.alianza .titulo{font-family:var(--display);font-weight:400;font-size:20px;color:var(--texto);
+  margin:4px 0 8px;letter-spacing:-.01em}
 .alianza p.desc{margin:0;font-size:14.5px;line-height:1.6;color:var(--texto2);max-width:60ch}
-.alianza p.desc a{font-weight:700}
-@media print{ .alianza{box-shadow:none;border-color:#999} .alianza img{display:none} }
-@media (max-width:480px){ .alianza{flex-direction:column;align-items:flex-start} }
+.alianza p.desc a{font-weight:700;color:var(--texto);border-color:var(--oroMarca)}
+@media print{ .alianza{box-shadow:none;border-color:#999;border-left-color:#8A7440} .alianza img{display:none} }
+@media (max-width:480px){ .alianza{flex-direction:column;align-items:flex-start;padding:20px} }
 
 @media print{
   @page{margin:16mm}
@@ -242,7 +274,12 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
 <body>
 
 <div id="barra">
-  <span class="marca">Dilemas éticos · IA en la docencia</span>
+  <div class="marca-grupo">
+    <img class="logo logo-galileo" alt="Universidad Galileo" src="data:image/png;base64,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">
+    <span class="divisor-marca" aria-hidden="true"></span>
+    <img class="logo logo-gesai" alt="GES AI Lab" src="data:image/png;base64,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">
+    <span class="marca">Dilemas éticos · IA en la docencia</span>
+  </div>
   <div id="pistas" class="oculto"></div>
   <button class="mini" id="tema">Modo oscuro</button>
   <button class="mini" id="irMapa">Mi mapa</button>
@@ -256,6 +293,7 @@ textarea{width:100%;margin-top:10px;background:var(--tarjeta);color:var(--texto)
       <span class="marca-pie">Dilemas éticos sobre el uso de IA en la docencia</span>
       <p>Ejercicio de dilemas éticos sobre inteligencia artificial en la docencia universitaria, con retroalimentación formativa.</p>
       <p>Autoría y diseño instruccional: <b>Miguel Morales-Chan</b>.</p>
+      <p>Un proyecto del <b>GES AI Lab</b>, Universidad Galileo.</p>
     </div>
     <div>
       <p><b>Cita sugerida</b></p>
@@ -556,26 +594,22 @@ function portada(){
       <div class="lbl">Qué es</div>
       <div class="val">Un ejercicio de dilemas éticos con retroalimentación formativa: diez situaciones reales de aula narradas desde dentro, con IA de por medio. En cada una eliges qué harías. <b>No se puntúa ni se mide a nadie.</b></div>
       <div class="lbl">Qué busca</div>
-      <div class="val">Que reconozcas <b>qué principios éticos guían tus decisiones bajo presión</b> —y cuáles sueles ceder sin darte cuenta— antes de que la situación ocurra de verdad en tu curso.</div>
+      <div class="val">Que reconozcas <b>qué principios éticos guían tus decisiones bajo presión</b> —y cuáles sueles ceder sin darte cuenta— antes de que la situación ocurra de verdad en tu curso. Es, además, un recurso pensado como <b>material de apoyo para el taller de reflexión ética sobre IA</b> que se desarrolla en el marco del Proyecto INTEGRITY AI.</div>
       <div class="lbl">Para quién</div>
-      <div class="val">Docentes universitarios, tutores de tesis, coordinadores académicos. Sirve en solitario y, mejor todavía, como material de formación docente.</div>
+      <div class="val">Docentes universitarios de cualquier disciplina que ya usan IA en su práctica o están por hacerlo, tutores de tesis y coordinadores académicos. Funciona para la reflexión individual, como guía de un taller de formación docente, o como insumo para conversar en un departamento sobre la política de IA de un curso o programa.</div>
       <div class="lbl">Cómo funciona</div>
       <div class="val">Lees el caso, decides, y el sistema te devuelve <b class="pro">lo que tu decisión sostiene</b> y <b class="ten">lo que deja expuesto</b>. Al final obtienes el mapa de tus diez decisiones en una gráfica de araña y recomendaciones concretas.</div>
-      <div class="lbl">Un matiz</div>
-      <div class="val">No todos los dilemas son igual de grises: <b>algunos tienen una respuesta claramente mejor</b>, y reconocer cuáles son también es parte del ejercicio. La zona gris no significa que dé igual qué elijas.</div>
-      <div class="lbl">Cuánto toma</div>
-      <div class="val">Entre 20 y 30 minutos los diez casos. Puedes detenerte donde quieras y ver tu perfil parcial.</div>
       <div class="lbl">En qué se basa</div>
       <div class="val">En los marcos internacionales de ética de la IA aplicada a la educación de <b>UNESCO</b> y la <b>Comisión Europea</b>, traducidos a nueve principios en lenguaje de aula.</div>
     </div>
+
+    <button class="cta" id="empezar">Entrar al caso 01 →</button>
 
     <h3>Los nueve principios</h3>
     <p class="sub">Son la vara con la que se lee cada decisión. Vale la pena mirarlos antes de empezar; no hace falta memorizarlos.</p>
     <div class="rejilla">
       ${PRINCIPIOS.map(p=>`<div><div class="n">${p.n}</div><div class="d">${p.d}</div></div>`).join("")}
     </div>
-
-    <button class="cta" id="empezar">Entrar al caso 01 →</button>
 
     <h3>Marco de referencia</h3>
     <p class="sub">Los nueve principios y la retroalimentación de cada caso se derivan de estos documentos.</p>
